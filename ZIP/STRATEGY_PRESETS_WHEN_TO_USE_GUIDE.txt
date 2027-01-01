@@ -1,0 +1,99 @@
+================================================================================
+XAUUSD EMA 50 EA — USER STRATEGY PRESETS & "WHEN TO USE" GUIDE (HEDGE / DEMO)
+EA File      : d:\algobot\Phase3\Experts\XAUUSD_EMA50_Phase3EA.mq5
+Current Mode : INTERNAL PAPER-TRADING ONLY (Safe for Live or Demo Chart Testing
+               without risking real account money — ZERO real broker orders)
+Account Spec : Designed for XAUUSD Hedge Account, 22-25 pt Spread Tested
+================================================================================
+
+HOW TO SELECT A STRATEGY & MULTI-TRADE RULE IN MT5:
+1. Drag XAUUSD_EMA50_Phase3EA onto any XAUUSD M5 (or M15 for Preset 12) chart.
+2. In "Inputs", pick "ExperimentPreset" from dropdown (1 to 12, or 0 for Custom).
+3. Built-in Multi-Trade Sliding Rule (Default ON across all presets):
+   - ConcurrencyMode       : CONCURRENCY_PORTFOLIO_CAP (2)
+   - MaxSimultaneousGroups : 3
+     -> Up to 3 consecutive opportunity groups can run simultaneously.
+     -> If all 3 are still active and a 4th arrives, the 4th is REJECTED.
+     -> As soon as ANY 1 of the earlier 3 trades closes (TP/SL), a slot opens
+        and the upcoming 4th opportunity IS accepted!
+4. Safety / Convenience Inputs:
+   - LotSizePerTrade                : 0.01 default (3 trades/group = 0.03 lot)
+   - MaximumConsecutiveLosingGroups : Default 3 (or 5-7 for Scalp presets so a
+                                      normal streak of 4-6 does not stop tests)
+   - EnableMaxSpreadFilter          : Keep false by default (passes 22-25 pt
+                                      normal spread; or set true with 100+ pts)
+
+--------------------------------------------------------------------------------
+PRESET 1: M5 Scalp A35-B15 [DEFAULT — 61% OOS WR, 75% Wk+, ~2.25 Trades/Day]
+--------------------------------------------------------------------------------
+- Dropdown Name : P3_PRESET_SCALP_A35_B15 (1)
+- Timeframe     : M5 | R:R = 1:0.75 | SL: 15% Candle Buffer
+- Filters       : Body/Range >= 0.50 + Slope(10) + ATR% >= 35% + Range >= 1.0xATR
+- Verified Data : IS  396 grp (58.33% WR, PF 1.312, +$1,571.13, $441 DD)
+                  OOS 182 grp (60.99% WR, PF 1.513, +$963.13,   $324 DD, Strk 4)
+                  OOS Weekly: 75.0% Weeks Profitable | MaxWkConc = 23.2%
+                  Combined 12m: 578 groups | +$2,534.26
+- WHEN TO USE   : Best everyday default. 15% SL buffer prevents tight wick-outs,
+                  delivers ~2.25 quality groups/day, 61% OOS WR & 75% winning weeks.
+
+--------------------------------------------------------------------------------
+PRESET 2: M5 Scalp R125 [HIGHEST PROFIT FACTOR & 60.4% COMBINED WR]
+--------------------------------------------------------------------------------
+- Dropdown Name : P3_PRESET_SCALP_R125 (2)
+- Timeframe     : M5 | R:R = 1:0.75 | SL: 5% Candle Buffer
+- Filters       : Body/Range >= 0.50 + Slope(10) + ATR% >= 35% + Range >= 1.25xATR
+- Verified Data : IS  248 grp (60.89% WR, PF 1.627, +$1,764.48, $365 DD)
+                  OOS 113 grp (59.29% WR, PF 1.547, +$697.87,   $331 DD, Strk 4)
+                  OOS Weekly: 75.0% Weeks Profitable | Combined 12m: +$2,462.35
+- WHEN TO USE   : Use when you want maximum Profit Factor (1.55-1.63) & fewer,
+                  stronger expansion candles (~1.4 groups/day, 60.4% overall WR).
+
+--------------------------------------------------------------------------------
+PRESET 3: M5 Scalp R125-B15 [LOWEST DRAWDOWN & STREAK]
+--------------------------------------------------------------------------------
+- Dropdown Name : P3_PRESET_SCALP_R125_B15 (3)
+- Timeframe     : M5 | R:R = 1:0.75 | SL: 15% Buffer | Range >= 1.25xATR
+- Verified Data : IS  248 grp (59.68% WR, PF 1.439, +$1,488.16, $349 DD, Strk 5)
+                  OOS 113 grp (58.41% WR, PF 1.569, +$795.52,   $307 DD, Strk 4)
+- WHEN TO USE   : Ultra-defensive mode (lowest DD $307-$349, max streak <= 5).
+
+--------------------------------------------------------------------------------
+PRESET 4: M5 Scalp A35 [HIGHER R:R 1:0.90]
+--------------------------------------------------------------------------------
+- Dropdown Name : P3_PRESET_SCALP_RR090 (4)
+- Timeframe     : M5 | R:R = 1:0.90 | SL: 5% Buffer | Filters: A35
+- Verified Data : IS  396 grp (54.04% WR, PF 1.358, +$1,782.62, $436 DD)
+                  OOS 182 grp (56.04% WR, PF 1.387, +$781.34,   $475 DD)
+                  Combined 12m: +$2,563.96
+- WHEN TO USE   : Best higher-R:R preset passing PF > 1.35 on BOTH IS and OOS.
+
+--------------------------------------------------------------------------------
+PRESET 5: M5 Balanced A35 [HIGHER R:R 1:1.50]
+--------------------------------------------------------------------------------
+- Dropdown Name : P3_PRESET_BALANCED_RR15 (5)
+- Timeframe     : M5 | R:R = 1:1.50 | SL: 5% Buffer | Filters: A35
+- Verified Data : IS  396 grp (43.43% WR, PF 1.267, +$1,813.53, $780 DD)
+                  OOS 182 grp (41.76% WR, PF 1.245, +$688.74,   $646 DD)
+                  Combined 12m: +$2,502.27
+- WHEN TO USE   : Sustained trend days where you want full 1:1.5 reward/risk.
+
+--------------------------------------------------------------------------------
+PRESET 6: M5 Balanced R125 [HIGHER R:R 1:1.50 + HIGH PF]
+--------------------------------------------------------------------------------
+- Dropdown Name : P3_PRESET_R125_RR15 (6)
+- Timeframe     : M5 | R:R = 1:1.50 | SL: 5% Buffer | Filters: A35 + Range>=1.25
+- Verified Data : IS 248 grp (44.35% WR, PF 1.320, +$1,522.36)
+                  OOS 113 grp (43.36% WR, PF 1.358, +$736.71) -> +$2,259.07
+- WHEN TO USE   : Strong breakout sessions wanting 1:1.50 R:R with PF 1.32-1.36.
+
+--------------------------------------------------------------------------------
+PRESETS 7-12 (PREVIOUS BENCHMARK & LEGACY OPTIONS)
+--------------------------------------------------------------------------------
+- 7. P3_PRESET_SCALP_A35    : A35 + 5% Buf + 1:0.75 (+$2,565.39, PF 1.413/1.447)
+- 8. P3_PRESET_SCALP_A25    : ATR>=25% + 1:0.75 (661 Trades, +$2,548.60 M3)
+- 9. P3_PRESET_SCALP_R100   : Strict ATR>=50% + 1:0.75 (+$2,174.45 M1, PF 1.49)
+- 10. P3_PRESET_SCALP_R090  : Strict ATR>=50%, R>=0.90 (MaxStreak<=5 across 12m)
+- 11. P3_PRESET_CLASSIC_RR30: M5 Body>=0.50 + 1:3.0 Runner (+$2,012.19, 24% WR)
+- 12. P3_PRESET_M15_SWING_PB: M15 + 25% Pullback + 1:3.0 (Paper research only)
+- 0.  P3_CUSTOM_INPUTS      : Full manual control of all indicator/filter inputs
+================================================================================

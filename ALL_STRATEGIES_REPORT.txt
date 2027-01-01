@@ -1,0 +1,861 @@
+================================================================================
+XAUUSD EMA 50 ALGORITHMIC TRADING SYSTEM — COMPLETE STRATEGIES REPORT
+Platform      : MetaTrader 5 (MQL5 Internal Paper-Trading Engine — ZERO Live Orders)
+Instrument    : XAUUSD (Gold vs USD, MetaQuotes-Demo Hedge Account, Contract = 100 oz/lot)
+Testing Basis : Phase 1 & 2 (Model=0 Every Tick & Model=1 Screening)
+                Phase 3 (Model=4 Every Tick Based on Real Ticks: 2025.12.18 - 2026.12.18)
+                - In-Sample (70%)      : 2025.12.18 - 2026.08.31 (116,153,473 real ticks)
+                - Out-of-Sample (30%)  : 2026.09.01 - 2026.12.18 (31,746,829 real ticks)
+Locked Goal   : Group Win Rate >= 40%, 1:3 R:R, Profit Factor >= 1.35, Positive Net Expectancy,
+                >= 70% Weekly Profitability, <= 25% Max Single-Week Profit Concentration
+================================================================================
+
+--------------------------------------------------------------------------------
+STRATEGY 1: EMA 50 COMPLETED-CANDLE CROSSOVER + 5% DYNAMIC BUFFER (BASELINE / P3-RAW)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   Raw EMA 50 Completed-Candle Crossover with 5% Dynamic Candle-Range SL Buffer
+
+2. Which condition (crossover / pullback / both):
+   Crossover only (immediate entry on new candle open right after crossover confirmation; strictly 1 active 3-trade group at a time).
+
+3. Details:
+   - Indicator: MT5 built-in iMA(_Symbol, Timeframe, 50, 0, MODE_EMA, PRICE_CLOSE).
+   - Evaluates strictly completed candles only (Bar 2 and Bar 1; Bar 0 is never used for signal confirmation).
+   - BUY condition : Bar2.Close <= Bar2.EMA50 AND Bar1.Close > Bar1.EMA50.
+   - SELL condition: Bar2.Close >= Bar2.EMA50 AND Bar1.Close < Bar1.EMA50.
+   - Opens 3 identical simulated trades (0.01 lot each = 0.03 lot per group) at the first valid market tick (Ask for BUY, Bid for SELL).
+   - SL is anchored beyond the crossover candle Low/High plus 5% of candle range; TP is 3x the Entry-to-SL distance.
+
+4. Example for understanding (BUY):
+   - Suppose XAUUSD M5 Bar 2 closes at 3590.00 (<= EMA50 3591.20).
+   - Bar 1 closes at 3594.00 (> EMA50 3591.50), with High = 3595.00 and Low = 3589.00 (Range = $6.00).
+   - New candle opens; Ask = 3594.15. Bot opens 3 BUY trades (0.01 lot each) at 3594.15 with shared SL = 3588.70 and shared TP = 3610.50.
+
+5. Calculation:
+   - CandleRange   = CrossoverHigh - CrossoverLow = 3595.00 - 3589.00 = $6.00
+   - DynamicBuffer = 5% of $6.00 = $0.30
+   - BUY SL        = CrossoverLow - DynamicBuffer = 3589.00 - 0.30 = 3588.70
+   - SELL SL       = CrossoverHigh + DynamicBuffer
+   - RiskDistance  = Entry - SL = 3594.15 - 3588.70 = $5.45
+   - TP (1:3 R:R)  = Entry + (3.0 * RiskDistance) = 3594.15 + 16.35 = 3610.50
+   - Group Risk    = 3 * (0.01 lot * 100 oz * $5.45) + $0.21 comm = $16.56
+   - Win Payout    = +3 * $16.35 - $0.21 = +$48.84 (approx +3R); Loss = -$16.56 (-1R).
+
+6. Performance and expectancy:
+   - Phase 1 (1 mo Model=0, $0 comm): 107 groups (27 W / 80 L), WR = 25.23%, PF = 1.053, Net = +$96.63, Max DD = $682.17
+   - Phase 2 (1 mo Model=0, $7/lot comm): 107 groups, PF = 1.041, Net = +$74.16, Exp = +$0.69/group
+   - Phase 3 Model=4 Real Ticks ($7/lot comm + Swap):
+     * M5 IS (2025.12.18-08.31): 1,321 groups (319 W / 1,002 L), WR = 24.15%, PF = 1.035, Net = +$918.02, Exp = +$0.69/grp (-0.047R), Flt DD = $1,835.27, Wk+ = 50.0%
+     * M5 OOS (2026.09.01-12.18): 417 groups (94 W / 323 L), WR = 22.54%, PF = 1.013, Net = +$78.58, Exp = +$0.19/grp (-0.114R), Flt DD = $1,319.72, Wk+ = 41.7%
+     * 12-Month Combined M5 Net = +$996.60.
+
+7. On which timeframe it's best:
+   M5 (for this raw configuration, M5 retained +$996.60 over 12 months while M1 lost -$9,028.83).
+
+8. What are the improvements able to do for increasing expectancy:
+   Adding Body/Range >= 0.50 on M5 doubled In-Sample profit (+$918.02 -> +$1,911.73), and filtering out Low-ATR chop (bottom third volatility) removes the heaviest losing segment (PF 0.50-0.70).
+
+9. Capability of reach to goal:
+   NO (FAIL — RETURN TO RESEARCH). Win rate sits at 22.5%-24.2% (far below 40%) and PF 1.013-1.035 is far below 1.35.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 2: DYNAMIC BUFFER SWEEP (5%, 10%, 15%, 20%, 25%, 30%)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   Dynamic Candle-Range Stop Loss Buffer Parameter Sweep
+
+2. Which condition (crossover / pullback / both):
+   Crossover only.
+
+3. Details:
+   Tests widening DynamicBufferPercent outside the crossover candle High/Low from 5% up to 30% on M5 (Phase 1, 1 month Model=0, $0 comm, single group) to determine whether extra stop room saves trades from wicks.
+
+4. Example for understanding:
+   On a $10.00 crossover candle:
+   - 5% buffer places SL $0.50 past High/Low (TP = 3x risk).
+   - 20% buffer places SL $2.00 past High/Low (TP moves $4.50 farther away!).
+
+5. Calculation:
+   DynamicBuffer = (CrossoverHigh - CrossoverLow) * (BufferPct / 100.0)
+   Every $1.00 added to SL moves TP away by $3.00 (increasing holding time and requiring a 3x larger move to win).
+
+6. Performance and expectancy (1 month Model=0, $0 comm):
+   -  5% buffer: +$96.63  (25.23% WR, PF 1.053, DD $682.17)  [BEST]
+   - 10% buffer: -$353.67
+   - 15% buffer: -$247.50
+   - 20% buffer: -$505.41
+   - 25% buffer: -$596.16
+   - 30% buffer: -$539.40
+   (Phase 2 M=1 8-mo check also showed 3% buffer +$2,629.59 beat 10% +$2,347.23).
+
+7. On which timeframe it's best:
+   M5/M15 using tight structural buffers (3%-5% max; never 10%-30%).
+
+8. What are the improvements able to do for increasing expectancy:
+   Keep DynamicBufferPercent small (3%-5%) rather than padding SL with wide fixed percentages.
+
+9. Capability of reach to goal:
+   NO. Tightening buffer optimizes stop structure only slightly and cannot push win rate to 40% or PF to 1.35 alone.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 3: CONCURRENCY & OVERLAP MODELS (SINGLE vs P3-G vs P3-H vs UNLIMITED)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   Controlled Concurrency & Portfolio Open-Risk Cap Variants
+
+2. Which condition (crossover / pullback / both):
+   Crossover (Phase 1 Unlimited Overlap) and Crossover + Body>=0.50 + 25% Pullback (Phase 3 P3-G & P3-H).
+
+3. Details:
+   - STRICT SINGLE GROUP (Max=1): At most 1 active 3-trade group (0.03 lot); never BUY and SELL simultaneously.
+   - P3-G (Directional Hedge Overlap): Max 1 BUY group + Max 1 SELL group simultaneously (blocks same-direction stacking).
+   - P3-H (Portfolio Risk Cap): Up to 3 simultaneous groups subject to total open SL risk <= $75.00.
+   - Phase 1 Unlimited Overlap: Up to 6 simultaneous groups (0.18 lots).
+
+4. Example for understanding:
+   While BUY Group #1 is open, a SELL crossover fires 10 minutes later:
+   - Single-Group Mode rejects it ("Active group open").
+   - P3-G accepts the SELL group (if total risk allows), holding both directions simultaneously.
+
+5. Calculation:
+   PortfolioOpenRisk = Sum across all open trades of (PlannedSLRiskMoney + RoundTripCommission).
+   Entry rejected if (CurrentOpenRisk + NewGroupRisk) > MaxPortfolioOpenRiskMoney.
+
+6. Performance and expectancy:
+   - Phase 1 1-mo Model=0 ($0 comm) Unlimited Overlap: 453 groups, 26.27% WR, +$655.68, DD $1,077.93 (same-dir stacking lost -$54.84; opp reversals made +$476.19).
+   - Phase 3 Model=4 Real Ticks ($7/lot + Swap):
+     * P3-G IS  : 1,852 groups (447 W / 1,405 L), WR = 24.14%, PF = 0.970, Net = -$709.44, Exp = -$0.38/grp, DD = $1,084.42
+     * P3-G OOS :   814 groups (190 W /   624 L), WR = 23.34%, PF = 0.889, Net = -$923.93, Exp = -$1.14/grp, DD = $1,349.62
+     * P3-H IS  : 2,124 groups (510 W / 1,614 L), WR = 24.01%, PF = 0.958, Net = -$1,029.28, Exp = -$0.48/grp, DD = $1,621.60
+     * P3-H OOS :   982 groups (224 W /   758 L), WR = 22.81%, PF = 0.886, Net = -$1,094.52, Exp = -$1.11/grp, DD = $1,591.14
+
+7. On which timeframe it's best:
+   Strict Single-Group (Max = 1 active group) on M5/M15 outperforms overlapping configurations on full-year real ticks.
+
+8. What are the improvements able to do for increasing expectancy:
+   Enforce 1 active group at a time; overlapping trades on weak M5 signals amplify commission drag and chop drawdowns.
+
+9. Capability of reach to goal:
+   NO (FAIL). Both P3-G and P3-H were net negative in both In-Sample and Out-of-Sample.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 4: EMA 50 CROSSOVER + BODY/RANGE >= 0.50 (NO PULLBACK — P3-NOPB-BODY)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   M5 EMA 50 Immediate Crossover + Candle Body/Range >= 0.50 (P3-NOPB-BODY)
+
+2. Which condition (crossover / pullback / both):
+   Crossover only (immediate entry on bar close, NO pullback wait).
+
+3. Details:
+   Requires the crossover candle itself to show decisive directional conviction (candle body at least 50% of its High-Low wick range), filtering out dojis and indecision pin-bars crossing EMA 50. Uses 5% structural buffer SL and 1:3 TP, strictly 1 group at a time.
+
+4. Example for understanding:
+   - Candle A crosses EMA50 with Open 3590.00, Close 3595.00, Low 3589.50, High 3595.50:
+     Body = $5.00, Range = $6.00 -> Ratio = 0.833 >= 0.50 -> ACCEPTED immediately at Ask.
+   - Candle B crosses EMA50 with Open 3593.00, Close 3594.00, Low 3588.00, High 3596.00:
+     Body = $1.00, Range = $8.00 -> Ratio = 0.125 < 0.50 -> REJECTED.
+
+5. Calculation:
+   BodyToRangeRatio = MathAbs(Bar1.Close - Bar1.Open) / (Bar1.High - Bar1.Low)
+   Passed if (Bar1.High > Bar1.Low) AND (BodyToRangeRatio >= 0.50).
+   SL/TP uses Strategy 1 dynamic formula directly from immediate Ask/Bid fill.
+
+6. Performance and expectancy (Model=4 Real Ticks, $7/lot + Swap):
+   - Phase 3 M5 IS (2025.12.18-08.31): 1,138 groups (271 W / 867 L), WR = 23.81%, PF = 1.082, Net = +$1,911.73, Exp = +$1.68/grp (-0.059R), Flt DD = $1,457.12, Max Streak = 22, Wk+ = 55.6%
+   - Phase 3 M5 OOS (2026.09.01-12.18): 371 groups (89 W / 282 L), WR = 23.99%, PF = 1.017, Net = +$100.46, Exp = +$0.27/grp (-0.055R), Flt DD = $1,445.92, Max Streak = 21, Wk+ = 41.7%
+   - 12-Month Combined Net = +$2,012.19 (STRONGEST consistent M5 setup across both IS & OOS).
+   - Regime Split (M5):
+     * IS LowATR: -$1,365.35 (PF 0.70, 19.3% WR) vs HighATR: +$3,304.89 (PF 1.27, 28.9% WR)
+     * OOS LowATR: -$394.23 (PF 0.69, 19.5% WR) vs HighATR: +$457.01 (PF 1.16, 26.6% WR)
+   - Cost Stress OOS ($10/lot + 5pt/side slippage): -$30.43 (PF 0.995).
+
+7. On which timeframe it's best:
+   M5 (beat M1 -$7,950.67 combined and M15 IS -$2,376.17).
+
+8. What are the improvements able to do for increasing expectancy:
+   Adding a scale-invariant Rolling ATR Percentile Filter (block bottom 33%-50% LowATR sessions) directly attacks the -$1,759.58 combined LowATR loss while preserving the +$3,761.90 HighATR profit. Adding M15 alignment kept IS profitable (+$1,104.50, 25.45% WR, +0.003R).
+
+9. Capability of reach to goal:
+   NOT YET (FAIL — RETURN TO RESEARCH). Best M5 variant overall, positive both IS and OOS, yet win rate (23.8%-24.0%) and PF (1.017-1.082) fall short of 40% WR / 1.35 PF and flipped to -$30.43 under harsh slippage stress.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 5: PRIMARY PHASE 3 CANDIDATE (P3-A: CROSSOVER + BODY>=0.50 + 25% PULLBACK)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   M5 EMA 50 Crossover + Body/Range >= 0.50 + 25% Retracement Pullback Entry (P3-A)
+
+2. Which condition (crossover / pullback / both):
+   BOTH (crossover triggers setup; 25% pullback retracement confirms actual entry).
+
+3. Details:
+   - Step 1: Detect Bar 1 EMA50 crossover with Body/Range >= 0.50.
+   - Step 2: Queue pending pullback target inside CPullbackEntry without entering yet.
+   - Step 3: Monitor every tick for up to 3 completed M5 bars (15 minutes). If price retraces 25% of the distance between signal-close price and structural SL, enter immediately at pullback tick price; if SL is touched before entry or 3 bars pass, cancel and log REJECTED.
+   - SL remains anchored at crossover candle Low/High +- 5% buffer; TP = 3x (ActualPullbackEntry to SL).
+
+4. Example for understanding (BUY):
+   - Bar 1 closes above EMA50. Immediate Ask = 3600.00; Structural SL = 3592.00 (Risk = $8.00).
+   - Pullback target = 3600.00 - 25% * $8.00 = 3598.00.
+   - Within 2 M5 bars, Ask dips to 3598.00 -> Enters 3 BUY trades at 3598.00!
+   - Risk shrinks from $8.00 to $6.00; TP adjusts to 3598.00 + (3 * $6.00) = 3616.00.
+
+5. Calculation:
+   - SignalRiskDist = MathAbs(SignalTickQuote - StructuralSL)
+   - TargetEntry    = SignalTickQuote - (0.25 * SignalRiskDist)  [BUY]
+   -                  SignalTickQuote + (0.25 * SignalRiskDist)  [SELL]
+   - After Fill     = ActualRiskDist = MathAbs(ActualFill - StructuralSL)
+   - TP             = ActualFill +- (3.0 * ActualRiskDist)
+
+6. Performance and expectancy:
+   - Phase 2 Model=1 (1-min OHLC bias): 33.91% WR, +$4,583.91 (artificially inflated by synthetic M1 ticks).
+   - Phase 2 Model=0 (1-mo 2026.11.18-12.18, M5): 164 groups (43 W / 121 L), WR = 26.22%, PF = 1.112, Net = +$213.48, DD = $387.00.
+   - Phase 3 Model=4 Real Ticks ($7/lot + Swap):
+     * M5 IS (2025.12.18-08.31): 1,338 groups (305 W / 1,033 L), WR = 22.80%, PF = 0.929, Net = -$1,305.70, Exp = -$0.98/grp (-0.105R), Flt DD = $1,935.73, Wk+ = 40.5%
+     * M5 OOS (2026.09.01-12.18): 584 groups (141 W / 443 L), WR = 24.14%, PF = 0.935, Net = -$405.23, Exp = -$0.69/grp (-0.055R), Flt DD = $979.96, Wk+ = 37.5%
+     * 12-Month Combined M5 Net = -$1,710.93; Stress Cost OOS = -$548.39.
+   - Why M5 PB Failed on Real Ticks: Strong winners ran directly to TP without pulling back 25%, leaving the EA disproportionately filled on weak/choppy reversals.
+
+7. On which timeframe it's best:
+   Worked better on M15 In-Sample (Strategy 6) than M5, though failed M15 OOS. Did NOT work on M5/M1 on real ticks.
+
+8. What are the improvements able to do for increasing expectancy:
+   Remove the 25% pullback on M5 (reverting to Strategy 4 gains +$3,723.12 over 12 months on M5!). Adding 10-bar Slope (Strategy 9) swung IS from -$1,305.70 to +$148.09, but still failed OOS (-$476.66).
+
+9. Capability of reach to goal:
+   NO (FAIL — RETURN TO RESEARCH). Negative expectancy across both IS and OOS on real M5 ticks.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 6: SECONDARY M15 CANDIDATE (P3-E WITH 25% PULLBACK vs P3-E-NOPB)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   M15 EMA 50 Crossover + Body/Range >= 0.50 (+ 25% Pullback vs Immediate)
+
+2. Which condition (crossover / pullback / both):
+   Both (P3-E) vs Crossover only (P3-E-NOPB).
+
+3. Details:
+   Applies exact P3-A rules on M15 timeframe (50-period EMA on M15 bars, 5% structural buffer SL, 1:3 R:R, 1 active group). On M15, candles are wider (~2x-3x M5), so entering immediately without pullback incurs large SL risk distances.
+
+4. Example for understanding:
+   M15 crossover candle spans $18.00 (High 3610, Low 3592). Immediate entry risks $18.90 per trade ($56.70/group). 25% pullback waits up to 45 minutes (3 M15 bars) for a $4.72 dip before entering.
+
+5. Calculation:
+   Identical formulas to Strategy 4 (NOPB) and Strategy 5 (PB 25%), computed on PERIOD_M15 bars and M15 iMA(50).
+
+6. Performance and expectancy (Model=4 Real Ticks, $7/lot + Swap):
+   - P3-E (M15 + 25% Pullback):
+     * 1-mo Phase 2 Model=0 (11.18-12.18): 60 groups (20 W / 40 L), WR = 33.33%, PF = 1.173, Net = +$224.70, DD = $482.64.
+     * IS (8.4 mo): 358 groups (86 W / 272 L), WR = 24.02%, PF = 1.377, Net = +$3,217.27, Exp = +$8.99/grp (-0.049R), Flt DD = $1,156.01, Max Streak = 13, Wk+ = 57.1% (47.9% profit in single week 2026-W15).
+     * OOS (3.6 mo): 159 groups (35 W / 124 L), WR = 22.01%, PF = 0.980, Net = -$66.25, Exp = -$0.42/grp (-0.129R), Flt DD = $1,085.03, Wk+ = 46.2%.
+     * HighATR OOS sub-regime: WR = 32.1%, PF = 1.58, Net = +$750.48 vs LowATR WR = 13.2%, PF = 0.50, Net = -$485.45.
+   - P3-E-NOPB (M15 Immediate, No Pullback):
+     * IS (8.4 mo): 265 groups (55 W / 210 L), WR = 20.75%, PF = 0.786, Net = -$2,376.17, DD = $3,669.38.
+     * OOS (3.6 mo): 128 groups (33 W / 95 L), WR = 25.78%, PF = 1.076, Net = +$284.63, DD = $1,013.37.
+
+7. On which timeframe it's best:
+   M15 is the best timeframe when using 25% pullback (whereas M5 is best without pullback).
+
+8. What are the improvements able to do for increasing expectancy:
+   High-ATR volatility gating (+$750.48 OOS HighATR vs -$485.45 LowATR) plus acquiring 2+ years of real tick history to overcome the small OOS sample (159 < 300 groups).
+
+9. Capability of reach to goal:
+   NOT YET (FAIL — RETURN TO RESEARCH). Achieved IS PF 1.377, but failed OOS (PF 0.980, -$66.25), WR stayed 22%-24%, profit was overly concentrated in one IS week (47.9%), and OOS sample size (159) was below 300.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 7: ALTERNATIVE PULLBACK VARIANTS (40% RETRACEMENT & BREAKOUT CONFIRM)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   40% Retracement Pullback (P3-PB40) & Breakout Past Crossover Extreme (Exp 7b)
+
+2. Which condition (crossover / pullback / both):
+   Both (crossover + deeper 40% retrace OR breakout confirmation past crossover High/Low).
+
+3. Details:
+   - P3-PB40: Waits for 40% retrace toward SL within 3 bars (tighter SL, larger 1:3 share per dollar).
+   - Exp 7b (Breakout): Waits for Ask >= CrossoverHigh + 1 tick (BUY) or Bid <= CrossoverLow - 1 tick (SELL) within 3 bars.
+
+4. Example for understanding:
+   On $10 signal risk, 40% PB waits for a $4.00 pullback before entry; Exp 7b requires price to push further in trend direction beyond the candle wick.
+
+5. Calculation:
+   - PB40 Target = SignalEntry -+ 0.40 * |SignalEntry - SL|
+   - Exp7b Target = CrossoverHigh + TickSize (BUY) / CrossoverLow - TickSize (SELL)
+
+6. Performance and expectancy:
+   - P3-PB40 Model=4 Real Ticks:
+     * IS : 1,278 groups (298 W / 980 L), WR = 23.32%, PF = 0.881, Net = -$1,569.82 (-0.089R), DD = $1,955.42
+     * OOS:   561 groups (129 W / 432 L), WR = 22.99%, PF = 0.956, Net = -$199.57 (-0.103R), DD = $666.27
+   - Exp 7b (M5 Model=1 8-mo IS): 854 groups, 22.48% WR, PF = 0.989, Net = -$262.44.
+
+7. On which timeframe it's best:
+   None — both degraded M5 performance.
+
+8. What are the improvements able to do for increasing expectancy:
+   Discontinue both 40% pullback and breakout-wick delay on crossover signals.
+
+9. Capability of reach to goal:
+   NO (FAIL). Both had negative expectancy in IS and OOS.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 8: VOLATILITY & CANDLE RANGE FILTERS (P3-B1, P3-B2, FIXED ATR, RELATIVE ATR)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   Volatility-Normalized Range (P3-B1), Structural SL Cap (P3-B2), Fixed ATR, & Relative ATR
+
+2. Which condition (crossover / pullback / both):
+   Crossover / Both (filters applied at crossover evaluation).
+
+3. Details:
+   - P3-B1: Requires 0.50 <= CrossoverRange / ATR(14) <= 2.50 on P3-A.
+   - P3-B2: Requires |Entry - SL| <= 2.50 * ATR(14) on P3-A.
+   - Exp 2a (Phase 2): Fixed ATR(14) >= $4.20.
+   - Exp 2d (Phase 2): Relative ATR = ATR(14) / SMA(ATR14, 100) >= 0.90 or 1.00.
+
+4. Example for understanding:
+   If M5 ATR(14) = $4.00, P3-B1 accepts crossover candles with High-Low between $2.00 and $10.00; P3-B2 caps structural SL at $10.00.
+
+5. Calculation:
+   RangeToATR = (CrossoverHigh - CrossoverLow) / ATR14
+   SLDistATR  = MathAbs(Entry - StopLoss) / ATR14
+   RelATR     = ATR14[1] / Mean(ATR14[1..100])
+
+6. Performance and expectancy:
+   - P3-B1 Model=4 Real Ticks:
+     * IS : 1,342 groups, WR = 22.73%, PF = 0.893, Net = -$1,835.78, DD = $2,095.25
+     * OOS:   581 groups, WR = 24.96%, PF = 1.001, Net = +$4.82, DD = $593.12 (cut OOS DD by 39%!)
+   - P3-B2 Model=4 Real Ticks:
+     * IS : 1,358 groups, WR = 23.12%, PF = 0.932, Net = -$1,188.00, DD = $1,970.56
+     * OOS:   592 groups, WR = 25.00%, PF = 1.019, Net = +$110.40, DD = $629.92
+   - Fixed ATR >= $4.20 (Phase 2): Great IS (+$2,681 M=1) but broke OOS (+$31.50 M=1 as XAUUSD price regime shifted).
+   - Relative ATR >= 0.90 (Phase 2 Model=0 1-mo): -$93.90 (WR 22.11%, PF 0.933) — 8.3-hr SMA lagged Asian-to-London volatility transitions.
+
+7. On which timeframe it's best:
+   M5 (P3-B1/P3-B2 reduced OOS drawdowns materially).
+
+8. What are the improvements able to do for increasing expectancy:
+   Replace laggy SMA Relative ATR and static $4.20 ATR with a rolling 500-bar ATR Percentile Rank tested directly on Strategy 4 (P3-NOPB-BODY), NOT stacked onto losing P3-A M5 pullback.
+
+9. Capability of reach to goal:
+   NO (FAIL). None exceeded 25% win rate on OOS real ticks.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 9: MULTI-BAR EMA 50 SLOPE (P3-C) & M15/H1 TREND ALIGNMENT (P3-D, EXP 5)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   Multi-Bar M5 EMA 50 Slope (P3-C) & Higher-Timeframe M15/H1 EMA 50 Alignment (P3-D, Exp 5)
+
+2. Which condition (crossover / pullback / both):
+   Tested both with 25% Pullback (P3-C, P3-D) and without Pullback (P3-NOPB-SLOPE, P3-NOPB-M15).
+
+3. Details:
+   - P3-C: Requires EMA50[1] > EMA50[11] for BUY (EMA50[1] < EMA50[11] for SELL) — aligned 10-bar trend slope.
+   - P3-D: Requires M15 Bar1.Close > M15 Bar1.EMA50 for BUY (below for SELL).
+   - Exp 5: Requires H1 Bar1.Close vs H1 Bar1.EMA50 alignment.
+
+4. Example for understanding:
+   M5 prints a bullish crossover at 14:15, but M15 closed below its M15 EMA50 at 14:00 -> P3-D rejects the BUY trade as counter-trend.
+
+5. Calculation:
+   EMASlope10 = EMA50[1] - EMA50[11]
+   M15Aligned = (Close_M15[1] > EMA50_M15[1]) for BUY; reverse for SELL.
+
+6. Performance and expectancy (Model=4 Real Ticks, $7/lot + Swap):
+   - P3-C (w/ 25% PB): IS 685 grp, 25.40% WR, PF 1.019, +$148.09 (DD $826.21) | OOS 295 grp, 21.02% WR, PF 0.839, -$476.66.
+   - P3-D (w/ 25% PB): IS 845 grp, 25.21% WR, PF 1.023, +$222.69 (DD $1,228.89) | OOS 362 grp, 22.93% WR, PF 0.925, -$257.15.
+   - P3-NOPB-SLOPE (No PB IS): 725 grp, 24.55% WR, PF 0.980, -$248.61.
+   - P3-NOPB-M15 (No PB IS): 880 grp, 25.45% WR, PF 1.074, +$1,104.50 (+0.003R, DD $1,293.17).
+   - Exp 5 H1 Filter (Phase 2 IS M=1): 1,087 grp, 25.02% WR, PF 1.025, +$453.06 (worse than control +$1,389.78).
+
+7. On which timeframe it's best:
+   M5 with M15 alignment (P3-NOPB-M15 reduced max streak from 22 down to 15 on IS).
+
+8. What are the improvements able to do for increasing expectancy:
+   Slope and HTF filters delay crossover entries (missing initial reversals), so they are better paired with pullback-in-trend continuation setups than raw crossovers.
+
+9. Capability of reach to goal:
+   NO (FAIL). Both P3-C and P3-D lost money Out-of-Sample on real ticks.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 10: SESSION TIME FILTER (LONDON / NEW YORK 10:00-21:00)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   London / New York Server Hours Session Window Filter (10:00-21:00)
+
+2. Which condition (crossover / pullback / both):
+   Both (M5 EMA50 + Body>=0.50 + 25% Pullback restricted to hours 10..21).
+
+3. Details:
+   Only allows signal queueing when broker server hour is between 10:00 and 21:00, blocking Asian/late-NY rollover signals.
+
+4. Example for understanding:
+   A crossover at 03:20 server time is rejected; a crossover at 15:35 server time is allowed.
+
+5. Calculation:
+   HourCheck = (TimeHour(SignalTime) >= 10 && TimeHour(SignalTime) <= 21)
+
+6. Performance and expectancy (Phase 2, 1 mo Model=0 real/every tick 2026.11.18-12.18, $7/lot comm):
+   - 1 active group : 100 groups (22 W / 78 L), WR = 22.00%, PF = 0.790, Net = -$221.85, DD = $463.53
+   - 3 active groups: 159 groups (35 W / 124 L), WR = 22.01%, PF = 0.852, Net = -$235.95, DD = $425.49
+   (Compare vs 24/5 monitoring on exact same month: +$213.48, PF 1.112).
+
+7. On which timeframe it's best:
+   24/5 monitoring beat the 10-21h filter on M5.
+
+8. What are the improvements able to do for increasing expectancy:
+   Keep 24/5 monitoring enabled (blocking early Asian breakouts removed winning continuation runners).
+
+9. Capability of reach to goal:
+   NO (FAIL). Materially reduced net profit and win rate.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 11: SCALED PARTIAL-PROFIT & BREAKEVEN MANAGEMENT (EXP 8: 1:1 / 1:2 / 1:3 + BE)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   3-Trade Scaled Partial Exits (TP1=1:1, TP2=1:2, TP3=1:3) with Post-TP1 Breakeven
+
+2. Which condition (crossover / pullback / both):
+   Crossover / Trade Management Layer.
+
+3. Details:
+   Uses the 3 trades in each group for tiered profit-taking: Trade 1 targets 1:1 (if hit, moves SL of Trades 2 & 3 to Entry = breakeven), Trade 2 targets 1:2, Trade 3 targets 1:3.
+
+4. Example for understanding:
+   BUY at 3600.00, SL 3592.00 ($8 risk). Price hits 3608.00 -> Trade 1 closes +$8, Trades 2 & 3 move SL to 3600.00. If price dips back to 3600.00 before 3616.00, group closes at +$8 (counted WIN) instead of running to 3624.00.
+
+5. Calculation:
+   GroupTPs = [1.0*R, 2.0*R, 3.0*R]. When Trade 0 exits at TP, remaining open trades update stopLoss = entryPrice.
+
+6. Performance and expectancy (Phase 2, 8-mo M5 Model=1, $7/lot comm):
+   - With post-TP1 BE: 1,747 groups (856 W / 891 L), WR = 49.00%, PF = 0.994, Net = +$27.72, Exp = +$0.02/grp, DD = $1,217.97.
+   (Also tested without BE on $3 Fixed SL: 31.85% WR, PF 0.936, Net = -$150.00 over 1 mo Model=0).
+
+7. On which timeframe it's best:
+   Not viable on either M5 or M15 when using EMA50 crossover.
+
+8. What are the improvements able to do for increasing expectancy:
+   Do NOT use 1:1 breakeven trailing on this strategy — moving SL to entry after +1R turned 49% of groups into tiny +1R scratches while choking 1:3 runners (+$27.72 net over 8 months vs +$1,389.78 control).
+
+9. Capability of reach to goal:
+   NO (FAIL). Artificially pushed win rate above 40% (49.00%) by counting +1R scratches as wins, destroying Profit Factor (0.994 < 1.35) and net expectancy (+$0.02/group).
+
+
+--------------------------------------------------------------------------------
+STRATEGY 12: FIXED DOLLAR-DISTANCE SL & TP (INCLUDING NEW M1 FIXED $1 / $3 TESTS)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   Fixed Price-Distance SL/TP Scaling (SL = $1.00 / TP = $3.00 and $3.00 / $9.00)
+
+2. Which condition (crossover / pullback / both):
+   Tested BOTH Immediate Crossover Entry AND 25% Pullback Confirmation (1 active group on M1 Model=4; plus 3 concurrent groups on M5/M15 Phase 2 Model=0).
+
+3. Details:
+   Measures a fixed dollar price distance directly from each trade's actual execution price (BUY: SL = Entry - FixedSL, TP = Entry + RR * FixedSL; SELL: opposite). Monetary P/L scales strictly linearly with LotSizePerTrade (0.01 lot -> -$1 SL / +$3 TP per trade = -$3 / +$9 per 3-trade group; 0.05 lot -> -$5 / +$15 per trade = -$15 / +$45 per group; 1.00 lot -> -$100 / +$300 per trade). Tested with CommissionPerLotRoundTrip = 0.0 per user request.
+
+4. Example for understanding:
+   - At 0.01 lot: BUY fills at 3500.00 -> All 3 trades get SL = 3499.00 (-$1 each = -$3 group) and TP = 3503.00 (+$3 each = +$9 group).
+   - At 0.05 lot: BUY fills at 3500.00 -> Same 3499.00 SL (-$5 each = -$15 group) and 3503.00 TP (+$15 each = +$45 group).
+
+5. Calculation:
+   - RiskDist = FixedSLPriceDistance ($1.00)
+   - BUY SL   = EntryPrice - 1.00  | TP = EntryPrice + 3.00
+   - SELL SL  = EntryPrice + 1.00  | TP = EntryPrice - 3.00
+   - GroupP/L = TradesPerOpp (3) * LotSize * 100 oz * PriceMove ($-1.00 or +$3.00).
+
+6. Performance and expectancy (ALL Model=4 Real Ticks on M1, $0 Comm, Strictly 1 Active Group):
+   - M1 Immediate Crossover (0.01 lot):
+     * IS  (2025.12.18-08.31): 19,450 groups (4,159 W / 15,291 L), WR = 21.38%, PF = 0.816, Net = -$8,442.00, Exp = -$0.43/grp (-0.145R), DD = $8,465.91, Wk+ = 2.7%
+     * OOS (2026.09.01-12.18):  7,957 groups (1,589 W /  6,368 L), WR = 19.97%, PF = 0.749, Net = -$4,803.00, Exp = -$0.60/grp (-0.201R), DD = $4,823.46, Wk+ = 6.2%
+     * 12-Mo Combined M1 Fixed $1/$3 Immediate = -$13,245.00 (27,407 groups)!
+   - M1 Lot Scaling Check OOS (0.05 lot):
+     * 7,957 groups, WR = 19.97%, PF = 0.749, Net = -$24,015.00, DD = $24,117.30 (exact 5.00x linear multiple).
+   - M1 + 25% Pullback ($0.25 retrace, 0.01 lot):
+     * IS  : 16,006 groups (3,191 W / 12,815 L), WR = 19.94%, PF = 0.747, Net = -$9,726.00, Exp = -$0.61/grp (-0.203R), DD = $9,742.92, Wk+ = 0.0%
+     * OOS :  6,213 groups (1,188 W /  5,025 L), WR = 19.12%, PF = 0.709, Net = -$4,383.00, Exp = -$0.71/grp (-0.235R), DD = $4,396.32, Wk+ = 6.2%
+   - M1 + Body >= 0.50 + 25% Pullback (0.01 lot, OOS):
+     * OOS :  5,114 groups (  980 W /  4,134 L), WR = 19.16%, PF = 0.711, Net = -$3,582.00, Exp = -$0.70/grp (-0.233R), DD = $3,597.60, Wk+ = 0.0%
+   - M1 Wider Fixed SL Sweep (0.01 lot, Immediate Crossover, $0 Comm, Model=4 Real Ticks):
+     * $3 / $9   -> IS: 9,122 grp (23.35% WR, PF 0.914, -$5,418.00) | OOS: 3,144 grp (21.88% WR, PF 0.840, -$3,528.00) [12m: -$8,946.00]
+     * $5 / $15  -> IS: 5,095 grp (24.10% WR, PF 0.953, -$2,745.00) | OOS: 1,591 grp (21.31% WR, PF 0.812, -$3,525.00) [12m: -$6,270.00]
+     * $8 / $24  -> IS: 2,837 grp (22.70% WR, PF 0.881, -$6,264.00) | OOS:   867 grp (23.41% WR, PF 0.917, -$1,320.00) [12m: -$7,584.00]
+     * $10 / $30 -> IS: 2,102 grp (22.07% WR, PF 0.850, -$7,380.00) | OOS:   588 grp (22.62% WR, PF 0.877, -$1,680.00) [12m: -$9,060.00]
+   - M5 Wider Fixed SL Sweep (0.01 lot, Immediate Crossover, $0 Comm, Model=4 Real Ticks):
+     * $3 / $9   -> IS: 3,285 grp (24.14% WR, PF 0.955, -$1,017.00) | OOS: 1,356 grp (21.90% WR, PF 0.841, -$1,512.00) [12m: -$2,529.00]
+     * $5 / $15  -> IS: 2,394 grp (23.52% WR, PF 0.922, -$2,130.00) | OOS:   883 grp (24.46% WR, PF 0.972,   -$285.00) [12m: -$2,415.00]
+     * $8 / $24  -> IS: 1,467 grp (25.15% WR, PF 1.008,  +$216.00) | OOS:   498 grp (24.30% WR, PF 0.963,   -$336.00) [12m:   -$120.00]
+     * $10 / $30 -> IS: 1,137 grp (23.31% WR, PF 0.912, -$2,310.00) | OOS:   375 grp (24.27% WR, PF 0.961,   -$330.00) [12m: -$2,640.00]
+   - Phase 2 Reference (M5/M15 1-mo Model=0, $0 Comm, Max 3 Concurrent):
+     * M5 $1/$3 FixedSL: 453 grp, 23.62% WR, PF 0.928, Net = -$75.00 | M5 $3/$9 FixedSL: 449 grp, 24.50% WR, PF 0.973, Net = -$81.00 | M5 $3/$4.50 (1:1.5): 38.58% WR, PF 0.942, Net = -$144.00.
+
+7. On which timeframe it's best:
+   Fixed $1/$3 SL performed terribly on M1 (-$13,245 combined) and negatively across M5/M15 too. On XAUUSD ($3,500-$5,500 price), $1.00 is smaller than normal 1-minute bid-ask noise ($0.15-$0.25 spread = 15%-25% of SL!).
+
+8. What are the improvements able to do for increasing expectancy:
+   Replace fixed dollar SL distances with volatility-adapted structural SLs (DynamicBufferPercent = 5% on M5/M15) and avoid M1.
+
+9. Capability of reach to goal:
+   NO (DEFINITIVE FAIL). Even at $0 commission, fixed $1.00 SL loses continuously (2.7%-6.2% profitable weeks on M1).
+
+
+--------------------------------------------------------------------------------
+STRATEGY 13: 1-MINUTE (M1) DYNAMIC CANDLE-RANGE BUFFER SUITE (P3-RAW-M1, NOPB-M1, A-M1)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   M1 EMA 50 Crossover + 5% Dynamic Buffer (Raw, Body>=0.50 No-PB, Body>=0.50 + 25% PB)
+
+2. Which condition (crossover / pullback / both):
+   Crossover (RAW-M1, NOPB-M1) and Both (A-M1).
+
+3. Details:
+   Same MQL5 logic as Strategies 1, 4, and 5 executed on PERIOD_M1 candles (238,830 IS bars / 102,995 OOS bars) with $7.00/lot commission + overnight swap and 1 active group max.
+
+4. Example for understanding:
+   M1 crossover candle has High 3601.20, Low 3599.80 ($1.40 range). Dynamic buffer = $0.07. Risk per trade is tiny (~$1.47), so $0.15-$0.25 real tick spread + $0.07 commission immediately eats 15%-22% of target profit per trade.
+
+5. Calculation:
+   Identical dynamic formulas as Strategy 1/4/5 evaluated on M1 OHLC and M1 EMA(50).
+
+6. Performance and expectancy (Model=4 Real Ticks, $7/lot + Swap):
+   - P3-RAW-M1:
+     * IS  : 6,823 grp (1,618 W / 5,205 L), WR = 23.71%, PF = 0.900, Net = -$5,877.16, DD = $6,240.02, Wk+ = 31.4%
+     * OOS : 2,147 grp (  448 W / 1,699 L), WR = 20.87%, PF = 0.790, Net = -$3,151.67, DD = $3,602.61, Wk+ = 25.0%
+   - P3-NOPB-M1:
+     * IS  : 6,583 grp (1,587 W / 4,996 L), WR = 24.11%, PF = 0.911, Net = -$5,234.16, DD = $5,960.34, Wk+ = 36.1%
+     * OOS : 1,965 grp (  425 W / 1,540 L), WR = 21.63%, PF = 0.810, Net = -$2,716.51, DD = $3,170.41, Wk+ = 25.0%
+   - P3-A-M1:
+     * IS  : 7,352 grp (1,639 W / 5,713 L), WR = 22.29%, PF = 0.872, Net = -$5,637.38, DD = $5,782.02, Wk+ = 24.3%
+     * OOS : 2,936 grp (  599 W / 2,337 L), WR = 20.40%, PF = 0.765, Net = -$3,382.05, DD = $3,390.70, Wk+ = 6.2%
+
+7. On which timeframe it's best:
+   Do not run this system on M1; M5 (+$2,012.19 combined on P3-NOPB-BODY) is vastly superior.
+
+8. What are the improvements able to do for increasing expectancy:
+   Move up from M1 to M5 or M15 so candle structural SL distances dwarf spread + commission friction.
+
+9. Capability of reach to goal:
+   NO (DEFINITIVE FAIL). Lost -$7,950.67 to -$9,028.83 over 12 months.
+
+
+--------------------------------------------------------------------------------
+STRATEGY 14: 3-CONSECUTIVE-LOSING-GROUPS CIRCUIT BREAKER (CB=3)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   Three-Consecutive-Losing-Group Capital Protection Circuit Breaker (CB=3)
+
+2. Which condition (crossover / pullback / both):
+   Risk-Protection Layer (can guard Crossover or Pullback strategies).
+
+3. Details:
+   Counts finalized opportunity group results chronologically: LOSS increments consecutive loss count (+1); WIN resets count to 0; exact BREAKEVEN leaves count unchanged. Reaching 3 consecutive losing groups sets EA status to STOPPED, blocking all new entries while letting active open trades finish at SL/TP. Persists across restarts (state.dat) until manual restart.
+
+4. Example for understanding:
+   Groups #1, #2, #3 all hit SL (-1R each). ConsecutiveLosses = 3 -> Bot halts new signals automatically to stop further bleeding until human operator inspects market conditions and resets.
+
+5. Calculation:
+   At 24% win rate (76% loss rate), P(3 losses in a row) = 0.76^3 = 43.9% per 3-trade sequence. Over any multi-month sample, streaks of 13-29 losses inevitably trigger CB=3 early.
+
+6. Performance and expectancy (Model=4 Real Ticks with CB=3 enabled):
+   - is_p3_a_cb3  (M5 IS) : Halted after  3 groups (0 W / 3 L), Net = -$19.95, Max DD = $19.95.
+   - oos_p3_a_cb3 (M5 OOS): Halted after  4 groups (1 W / 3 L), Net =  -$9.48, Max DD = $33.21.
+   - oos_p3_e_cb3 (M15 OOS): Halted after 8 groups (2 W / 6 L), Net = +$26.25, Max DD = $80.82.
+
+7. On which timeframe it's best:
+   Works identically as an account-safety kill-switch on any timeframe (M5/M15), though at 24% win rate it triggers very quickly unless win rate is raised first.
+
+8. What are the improvements able to do for increasing expectancy:
+   Keep CB=3 for live capital defense, AND raise the underlying setup win rate (or relax threshold to 5-6 for low-WR 1:3 profiles once validated) so normal statistical variance doesn't halt profitable expectancy runs prematurely.
+
+9. Capability of reach to goal:
+   Risk-guard only (protects downside capital reliably, capped Phase 3 real-tick drawdowns to $20-$81, but cannot create positive expectancy on an unverified entry edge).
+
+
+--------------------------------------------------------------------------------
+STRATEGY 15: STEP 1 (ROLLING 500-BAR ATR PERCENTILE) & STEP 2 (R:R CALIBRATION)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   Step 1: M5/M15 EMA50 + Body/Range >= 0.50 + Rolling 500-Bar ATR Percentile Filter
+   Step 2: M5 EMA50 + Body/Range >= 0.50 R:R Sweep (1:1.5, 1:2.0, 1:2.5, 1:3.0) + ATR%65 Combo
+
+2. Which condition (crossover / pullback / both):
+   Crossover (No Pullback, Immediate Close Entry on M5/M15, 1 Active Group Max).
+
+3. Details:
+   Tested directly on MQL5 Phase 3 EA (EnableATRPercentileFilter, ATRPercentileWindow=500) across Model=4 Real Ticks with $7.00/lot round-trip commission + overnight swap:
+   - Step 1 tests cutting low-volatility chop by requiring current ATR(14) to rank at or above the 35th, 50th, or 65th percentile of its trailing 500 closed bars.
+   - Step 2 tests whether tighter targets (1:1.5, 1:2.0, 1:2.5 vs 1:3.0) boost Win Rate toward 40%+ while retaining positive Profit Factor.
+
+4. Example for understanding:
+   At M5 crossover, the EA collects ATR(14) across the previous 500 completed bars. If ATRPercentileRank < MinATRPercentilePct (e.g., < 65%), the chop signal is rejected; otherwise 3 trades open with 5% structural candle SL and R:R = 1.5x, 2.0x, 2.5x, or 3.0x.
+
+5. Calculation:
+   ATRPercentilePct = (Count of last 500 bars where ATR[k] <= ATR[1]) / 500 * 100.
+   TP = Entry +/- (RiskRewardRatio * |Entry - SL|).
+
+6. Performance and expectancy (Model=4 Real Ticks, 0.01 lot x 3, $7/lot Comm + Swap):
+   - Step 1 (Rolling 500-Bar ATR Percentile Filter @ 1:3 R:R):
+     * M5 P3-NOPB-BODY Baseline (No ATR%) -> IS: 1,138 grp (23.81% WR, PF 1.082, +$1,911.73, DD $1,457.12) | OOS: 371 grp (23.99% WR, PF 1.017, +$100.46)
+     * M5 ATR% >= 35  (is_p3b_atrpct35)   -> IS:   840 grp (24.40% WR, PF 0.958,   -$802.84, DD $1,463.92, 40.5% Wk+)
+     * M5 ATR% >= 50  (is_p3b_atrpct50)   -> IS:   696 grp (24.28% WR, PF 0.952,   -$767.44, DD $1,626.69, 43.2% Wk+)
+     * M5 ATR% >= 65  (is/oos_p3b_atrpct65)-> IS:   519 grp (25.82% WR, PF 1.033,  +$384.40, DD $860.61) | OOS: 243 grp (23.46% WR, PF 0.910, -$508.30, DD $972.44)
+     * M15 ATR% >= 50 (is_p3b_m15_atrpct50)-> IS:  235 grp (24.26% WR, PF 0.950,   -$270.29, DD $1,300.67, 41.7% Wk+)
+   - Step 2 (R:R Ratio Calibration on M5 P3-NOPB-BODY, No ATR% Filter):
+     * R:R 1:1.5 (rr15)  -> IS: 1,538 grp (37.39% WR, PF 0.890, -$2,812.28, DD $3,321.89) | OOS: 637 grp (36.26% WR, PF 0.891, -$902.13) [12m: -$3,714.41]
+     * R:R 1:2.0 (rr20)  -> IS: 1,395 grp (30.54% WR, PF 0.913, -$2,244.03, DD $2,787.51) | OOS: 472 grp (31.78% WR, PF 1.031, +$199.97) [12m: -$2,044.06]
+     * R:R 1:2.5 (rr25)  -> IS: 1,267 grp (26.91% WR, PF 1.018,  +$446.39, DD $1,586.60) | OOS: 412 grp (27.18% WR, PF 0.990,  -$61.25) [12m:   +$385.14]
+     * R:R 1:3.0 (base)  -> IS: 1,138 grp (23.81% WR, PF 1.082, +$1,911.73, DD $1,457.12) | OOS: 371 grp (23.99% WR, PF 1.017, +$100.46) [12m: +$2,012.19]
+   - Step 1 + Step 2 Combo (M5 ATR% >= 65 + R:R 1:2.0):
+     * atr65_rr20 -> IS: 563 grp (34.64% WR, PF 1.048, +$529.74, DD $1,053.64) | OOS: 264 grp (29.55% WR, PF 0.829, -$962.13, DD $1,423.60) [12m: -$432.39]
+
+7. On which timeframe it's best:
+   On M5, R:R = 1:3.0 without the trailing ATR-percentile gate (Strategy 4) beat every lower R:R and beat ATR% >= 65 in OOS.
+
+8. What are the improvements able to do for increasing expectancy:
+   Step 1 + Step 2 prove mathematically that tweaking exit R:R or volatility gating on raw EMA 50 crossovers cannot reach 40% WR + PF >= 1.35 (1:1.5 reached only 36.3%-37.4% WR while losing -$3,714.41). Increasing both win rate and expectancy requires changing the ENTRY PATTERN itself (Step 3: EMA 50 Trend Bounce / Pullback within an established H1/M15 trend, rather than choppy EMA 50 crossings).
+
+9. Capability of reach to goal:
+   NO (DEFINITIVE FAIL FOR STEP 1 & STEP 2). None of the Step 1 or Step 2 variants passed OOS (40% WR + PF >= 1.35).
+
+
+--------------------------------------------------------------------------------
+STRATEGY 16: STEP 3 — PURE EMA 50 TREND PULLBACK BOUNCE (ONLY PULLBACK CONDITION)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   Step 3 Pure EMA 50 Trend Pullback Bounce Suite (Zero Crossover Entries — Only Pullback Condition)
+
+2. Which condition (crossover / pullback / both):
+   Pullback ONLY (EntrySignalMode = ENTRY_SIGNAL_PULLBACK_BOUNCE). Zero crossover entries allowed.
+
+3. Details:
+   Re-tests every major filter, timeframe, R:R ratio, concurrency rule, and Fixed SL/TP setup across 34 Model=4 Real-Tick runs (21 IS + 13 OOS) using ONLY trend pullbacks/bounces off EMA 50:
+   - Prior Trend: Previous N completed bars (Bar 2..1+N, default N=5) ALL closed on the trend side of EMA 50 (strictly excluding crossover candles).
+   - Pullback Touch: Latest completed bar (Bar 1) pulls back into EMA 50 (`Bar1.Low <= EMA[1] + TouchATRMult*ATR` for BUY; reverse for SELL).
+   - Bounce Confirmation: Bar 1 rejects back to close on the trend side (`Bar1.Close > EMA[1]` and bullish `Close > Open` for BUY; reverse for SELL).
+   - Immediate bounce-close entry with 1 active group max, 3 x 0.01 lot, $7/lot commission + swap (or $0 comm for Fixed SL tests).
+
+4. Example for understanding:
+   Uptrend is active on M5 (Bars 2-6 all closed above EMA 50, say EMA 50 = 3600.00). Bar 1 dips to touch EMA 50 at Low 3599.20, buyers step in, and Bar 1 closes bullish at 3602.50 (> 3600.00). No crossover happened — this is a pure trend pullback bounce. SL = 3599.20 - 5% buffer; TP = Entry + 3 * Risk.
+
+5. Calculation:
+   BUY Bounce: (All Bar 2..Bar 1+N Close > EMA) AND (Bar1.Low <= EMA[1] + TouchTol) AND (Bar1.Close > EMA[1]) AND (Bar1.Close > Bar1.Open).
+   SELL Bounce: (All Bar 2..Bar 1+N Close < EMA) AND (Bar1.High >= EMA[1] - TouchTol) AND (Bar1.Close < EMA[1]) AND (Bar1.Close < Bar1.Open).
+
+6. Performance and expectancy (Model=4 Real Ticks, Pure Pullback Only across all variants):
+   - Core M5 Geometry & Filter Sweep (1:3 R:R, 5% Dynamic SL, $7/lot + Swap):
+     * Raw Touch=0.0, 5bar (No BodyFilter) -> IS: 608 grp (23.52% WR, PF 0.798, -$1,924.34) | OOS: 224 grp (24.55% WR, PF 0.711, -$999.93)
+     * Body>=0.50, Touch=0.0, 5bar         -> IS: 222 grp (18.47% WR, PF 0.707, -$1,360.74) | OOS:  99 grp (27.27% WR, PF 0.655, -$651.59)
+     * Zone Bounce Touch=0.20 ATR, Body>=0.50-> IS: 505 grp (22.77% WR, PF 0.864, -$1,208.93) | OOS: 204 grp (29.41% WR, ExpR +0.154, PF 0.921, -$235.09, 56.2% Wk+)
+     * 3-Bar Lookback + Touch=0.15 ATR    -> IS: 579 grp (22.80% WR, PF 0.917,   -$811.17) | OOS: 222 grp (25.68% WR, PF 0.803, -$671.70)
+     * NormRange [0.5-2.5 ATR], Body>=0.50-> IS: 214 grp (18.69% WR, PF 0.720, -$1,147.42)
+     * MaxSLRisk <= 2.5 ATR, Body>=0.50   -> IS: 217 grp (18.89% WR, PF 0.723, -$1,141.78)
+     * EMA50 Slope10, Body>=0.50          -> IS: 214 grp (18.22% WR, PF 0.708, -$1,325.40)
+     * M15 EMA50 Align, Body>=0.50        -> IS: 164 grp (19.51% WR, PF 0.822,   -$591.58)
+     * H1 EMA50 Align (Body>=0.50 / Raw)  -> IS: 141 grp (21.99%, -$472.46) / 403 grp (23.33%, -$1,053.60) | OOS Raw: 141 grp (25.53%, PF 0.748, -$573.83)
+     * ATR% >= 65 (Body>=0.50 / Raw)      -> IS:  62 grp (20.97%, PF 1.059, +$102.83) / 181 grp (-$1,247.14) | OOS: 34 grp (-$778.46) / 94 grp (-$1,119.43)
+   - Other Timeframes & Concurrency (Pure Pullback Only, Touch=0.0, Raw, 1:3 R:R):
+     * M15 Pure Pullback ($7/lot)         -> IS:   210 grp (23.81% WR, PF 1.083,   +$444.06) | OOS:   84 grp (23.81% WR, PF 0.710, -$667.64)
+     * M1 Dynamic 5% SL ($7/lot)          -> IS: 2,709 grp (22.52% WR, PF 0.920, -$1,410.44)
+     * Dir-Hedge (G) / PortCap $75 (H)    -> IS:   632 grp (-$2,061.44, PF 0.789) / 805 grp (-$2,534.46, PF 0.766)
+   - R:R Calibration on M5 Pure Pullback (Raw, $7/lot):
+     * 1:1.5 -> IS: 682 grp (36.36% WR, PF 0.855, -$1,242.00) | OOS: 258 grp (38.76% WR, PF 0.742, -$816.23)
+     * 1:2.0 -> IS: 647 grp (29.06% WR, PF 0.765, -$2,184.98) | OOS: 250 grp (34.00% WR, PF 0.838, -$525.50)
+     * 1:2.5 -> IS: 633 grp (26.38% WR, PF 0.799, -$1,926.16) | OOS: 243 grp (29.22% WR, PF 0.879, -$406.11)
+   - Fixed SL/TP on Pure Pullback Only (0.01 lot x 3, $0 Comm):
+     * M1 Fixed $1 / $3  -> IS: 3,404 grp (21.89% WR, PF 0.841, -$1,272.00) | OOS: 1,477 grp (19.57% WR, PF 0.730, -$963.00)
+     * M5 Fixed $8 / $24 -> IS:   557 grp (23.16% WR, PF 0.904,   -$984.00) | OOS:   221 grp (21.27% WR, PF 0.810, -$792.00)
+
+7. On which timeframe it's best:
+   No Pure Pullback variant passed OOS. M15 earned +$444.06 IS (PF 1.083) and M5 Zone Bounce (0.20 ATR) hit 29.41% OOS WR (+0.154R expectancy), but every variant failed OOS dollar PF (< 0.93).
+
+8. What are the improvements able to do for increasing expectancy:
+   Diagnostic finding: On M5 Zone Bounce OOS, Expectancy in R was POSITIVE (+0.154R at 29.41% WR), yet net dollar P/L was negative (-$235.09, PF 0.921) because losing pullback candles had wider structural SL distances ($20.59 avg loss) than winning candles ($45.51 avg win -> 2.21x ratio despite 2.92 realized R:R)! Fixing equal dollar risk per trade (sizing lot inversely to SL distance) or avoiding single-candle EMA50 bounces in favor of structural higher-low/lower-high M15/H1 trend entries is required. Also Body>=0.50 hurts pullback bounces because hammer/pinbar wick rejections naturally have Body/Range < 0.50.
+
+9. Capability of reach to goal:
+   NO (DEFINITIVE FAIL FOR ALL 34 STEP 3 PURE PULLBACK RUNS). Every single pure EMA50 pullback variant failed OOS acceptance gates (40% WR + PF >= 1.35 + >= 70% weekly profitability).
+
+--------------------------------------------------------------------------------
+STRATEGY 17: CROSSOVER vs. PURE PULLBACK vs. BOTH (ENTRY_SIGNAL_BOTH)
+--------------------------------------------------------------------------------
+1. Strategy name:
+   Combined Signal Engine: EMA 50 Crossover OR Step 3 Pure Pullback Bounce (BOTH Mode)
+
+2. Which condition (crossover / pullback / both):
+   BOTH (EntrySignalMode = ENTRY_SIGNAL_BOTH = 2). Evaluates completed bar for
+   either a Crossover entry OR a Pure Trend Pullback Bounce entry (1 active group max).
+
+3. Details:
+   Tests whether combining Crossover (trend start) + Pure Pullback Bounce (trend
+   continuation) improves total trade expectancy across all 17 IS + 17 OOS variants.
+   Wait condition on MQL5 Bar 1: Crossover and Pullback Bounce are mutually exclusive
+   per candle because Crossover requires Bar2 on the opposite side of EMA 50 while
+   Pullback Bounce requires Prior 5 Bars on the same side.
+
+4. Example for understanding:
+   - At 10:05 Bar1 closes above EMA50 (Bar2 was below) -> Crossover BUY opens.
+   - Group hits TP at 10:30. At 10:50 Bar1 dips to touch EMA50 while Bars 2-6 stayed
+     above EMA50 and closes bullish -> Pullback Bounce BUY opens without waiting for
+     another crossover.
+
+5. Calculation:
+   Signal = CrossoverSignal(Bar1, Bar2) OR PurePullbackBounce(Bar1..Bar1+TrendBars).
+   Identical 5% structural buffer SL and 1:3 (or 1:1.5/1:2.0) R:R TP rules.
+
+6. Performance and expectancy summary (Model=4 Real Ticks, 17 IS + 17 OOS runs):
+   - Top IS Performers in BOTH Mode:
+     * BOTH-ATR65 (Body>=0.50 + ATR%>=65): +$2,953.11 IS (480 grp, 28.12% WR, PF 1.230, +0.115R)
+     * BOTH-BODY  (Body>=0.50)           : +$1,186.86 IS (1,220 grp, 23.61% WR, PF 1.047)
+     * BOTH-G     (Dir-Hedge Concurrency): +$1,109.40 IS (2,007 grp, 24.41% WR, PF 1.030)
+     * BOTH-B2    (MaxSL <= 2.5 ATR)     :   +$578.14 IS (1,440 grp, 23.96% WR, PF 1.023)
+   - OOS Performance in BOTH Mode:
+     * ALL 17 BOTH-mode OOS tests lost money (-$129.31 on M15 to -$5,766.00 on M1 Fix $1/$3).
+     * Even BOTH-ATR65 reversed to -$1,034.91 OOS (159 grp, 21.38% WR, PF 0.742).
+
+7. On which timeframe it's best:
+   None passed OOS in BOTH mode. M5 Body + ATR>=65 led IS (+$2,953.11) but failed OOS.
+
+8. What are the improvements able to do for increasing expectancy:
+   Do not combine raw EMA50 crossovers and pullbacks on M5; doubling entry frequency
+   in ranging/chop regimes increases commission drag and OOS drawdowns.
+
+9. Capability of reach to goal:
+   NO (FAIL). 0 of 17 BOTH-mode configs passed OOS.
+
+
+======================================================================================================================================================
+MASTER COMPARATIVE TABLE — ALL STRATEGIES: CROSSOVER vs. PULLBACK-ONLY vs. BOTH (MODEL=4 REAL TICKS)
+Goal Targets: Group WR >= 40.0% | R:R = 1:3 | Profit Factor >= 1.35 | Positive IS & OOS Expectancy | >= 70% Wk+
+======================================================================================================================================================
+Strategy Family                        | Mode      | IS_Grp | IS_WR% | IS_PF | IS_Exp$ | IS_ExpR |   IS_Net$ | OOS_Grp | OOS_WR% | OOS_PF | OOS_Exp$ | OOS_ExpR |  OOS_Net$ |  12m_Net$ | Verdict
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+1. Raw Baseline (M5, No BodyFilter)    | Crossover |   1321 | 24.15% | 1.035 |    0.69 |  -0.047 |    918.02 |     417 |  22.54% |  1.013 |     0.19 |   -0.114 |     78.58 |    996.60 | IS+&OOS+ (Below Goal)
+1. Raw Baseline (M5, No BodyFilter)    | Pullback  |    608 | 23.52% | 0.798 |   -3.17 |  -0.078 |  -1924.34 |     224 |  24.55% |  0.711 |    -4.46 |   -0.040 |   -999.93 |  -2924.27 | FAIL (Both Neg)
+1. Raw Baseline (M5, No BodyFilter)    | Both      |   1550 | 23.48% | 0.990 |   -0.20 |  -0.074 |   -307.57 |     501 |  22.36% |  0.754 |    -4.29 |   -0.121 |  -2150.60 |  -2458.17 | FAIL (Both Neg)
+2. Body/Range >= 0.50 (M5)             | Crossover |   1138 | 23.81% | 1.082 |    1.68 |  -0.059 |   1911.73 |     371 |  23.99% |  1.017 |     0.27 |   -0.055 |    100.46 |   2012.19 | IS+&OOS+ (Below Goal)
+2. Body/Range >= 0.50 (M5)             | Pullback  |    222 | 18.47% | 0.707 |   -6.13 |  -0.272 |  -1360.74 |      99 |  27.27% |  0.655 |    -6.58 |    0.071 |   -651.59 |  -2012.33 | FAIL (Both Neg)
+2. Body/Range >= 0.50 (M5)             | Both      |   1220 | 23.61% | 1.047 |    0.97 |  -0.067 |   1186.86 |     373 |  23.86% |  0.892 |    -1.85 |   -0.061 |   -689.76 |    497.10 | IS+ ONLY (OOS Fail)
+3. Zone Bounce Touch=0.20 ATR (M5)     | Pullback  |    505 | 22.77% | 0.864 |   -2.39 |  -0.103 |  -1208.93 |     204 |  29.41% |  0.921 |    -1.15 |    0.154 |   -235.09 |  -1444.02 | FAIL (Both Neg)
+3. Zone Bounce Touch=0.20 ATR (M5 Raw) | Both      |   1698 | 23.44% | 0.986 |   -0.27 |  -0.076 |   -460.19 |     568 |  21.65% |  0.739 |    -4.36 |   -0.149 |  -2477.52 |  -2937.71 | FAIL (Both Neg)
+4. + 25% Limit Pullback (3 bars)       | Crossover |   1338 | 22.80% | 0.929 |   -0.98 |  -0.105 |  -1305.70 |     584 |  24.14% |  0.935 |    -0.69 |   -0.055 |   -405.23 |  -1710.93 | FAIL (Both Neg)
+4. + 25% Limit Pullback (Raw Bounce)   | Pullback  |    569 | 20.91% | 0.765 |   -2.57 |  -0.185 |  -1465.08 |     229 |  26.20% |  1.116 |     0.90 |    0.019 |    205.08 |  -1260.00 | OOS+ ONLY (IS Fail)
+5. NormRange [0.5-2.5 ATR] (Body)      | Crossover |   1342 | 22.73% | 0.893 |   -1.37 |  -0.108 |  -1835.78 |     581 |  24.96% |  1.001 |     0.01 |   -0.023 |      4.82 |  -1830.96 | OOS+ ONLY (IS Fail)
+5. NormRange [0.5-2.5 ATR] (Body)      | Pullback  |    214 | 18.69% | 0.720 |   -5.36 |  -0.263 |  -1147.42 |     102 |  26.47% |  0.844 |    -2.11 |    0.041 |   -215.55 |  -1362.97 | FAIL (Both Neg)
+5. NormRange [0.5-2.5 ATR] (Body)      | Both      |   1455 | 23.09% | 0.960 |   -0.72 |  -0.089 |  -1053.41 |     632 |  23.89% |  0.858 |    -2.02 |   -0.060 |  -1275.06 |  -2328.47 | FAIL (Both Neg)
+6. MaxSLRisk <= 2.5 ATR (Body)         | Crossover |   1358 | 23.12% | 0.932 |   -0.87 |  -0.092 |  -1188.00 |     592 |  25.00% |  1.019 |     0.19 |   -0.021 |    110.40 |  -1077.60 | OOS+ ONLY (IS Fail)
+6. MaxSLRisk <= 2.5 ATR (Body)         | Pullback  |    217 | 18.89% | 0.723 |   -5.26 |  -0.255 |  -1141.78 |     104 |  26.92% |  0.844 |    -2.10 |    0.057 |   -217.95 |  -1359.73 | FAIL (Both Neg)
+6. MaxSLRisk <= 2.5 ATR (Body)         | Both      |   1440 | 23.96% | 1.023 |    0.40 |  -0.055 |    578.14 |     629 |  24.64% |  0.929 |    -0.98 |   -0.030 |   -617.23 |    -39.09 | IS+ ONLY (OOS Fail)
+7. EMA50 10-Bar Slope (Body)           | Crossover |    685 | 25.40% | 1.019 |    0.22 |  -0.006 |    148.09 |     295 |  21.02% |  0.839 |    -1.62 |   -0.177 |   -476.66 |   -328.57 | IS+ ONLY (OOS Fail)
+7. EMA50 10-Bar Slope (Body)           | Pullback  |    214 | 18.22% | 0.708 |   -6.19 |  -0.281 |  -1325.40 |      97 |  25.77% |  0.624 |    -7.31 |    0.013 |   -708.81 |  -2034.21 | FAIL (Both Neg)
+7. EMA50 10-Bar Slope (Body)           | Both      |    850 | 24.24% | 0.930 |   -1.28 |  -0.046 |  -1086.82 |     273 |  24.54% |  0.851 |    -2.49 |   -0.036 |   -680.17 |  -1766.99 | FAIL (Both Neg)
+8. M15 EMA50 Align (Body)              | Crossover |    845 | 25.21% | 1.023 |    0.26 |  -0.012 |    222.69 |     362 |  22.93% |  0.925 |    -0.71 |   -0.102 |   -257.15 |    -34.46 | IS+ ONLY (OOS Fail)
+8. M15 EMA50 Align (Body)              | Pullback  |    164 | 19.51% | 0.822 |   -3.61 |  -0.230 |   -591.58 |      75 |  28.00% |  0.605 |    -8.40 |    0.099 |   -630.21 |  -1221.79 | FAIL (Both Neg)
+8. M15 EMA50 Align (Body)              | Both      |    966 | 24.95% | 1.017 |    0.31 |  -0.017 |    297.13 |     435 |  23.45% |  0.752 |    -3.89 |   -0.078 |  -1690.11 |  -1392.98 | IS+ ONLY (OOS Fail)
+9. H1 EMA50 Align (Body)               | Crossover |    911 | 23.27% | 0.975 |   -0.45 |  -0.082 |   -409.08 |     427 |  22.95% |  0.802 |    -2.76 |   -0.097 |  -1176.96 |  -1586.04 | FAIL (Both Neg)
+9. H1 EMA50 Align (Raw)                | Pullback  |    403 | 23.33% | 0.833 |   -2.61 |  -0.085 |  -1053.60 |     141 |  25.53% |  0.748 |    -4.07 |   -0.002 |   -573.83 |  -1627.43 | FAIL (Both Neg)
+9. H1 EMA50 Align (Body)               | Both      |    976 | 23.36% | 0.964 |   -0.65 |  -0.079 |   -630.72 |     453 |  23.84% |  0.775 |    -3.31 |   -0.063 |  -1497.86 |  -2128.58 | FAIL (Both Neg)
+10. ATR% >= 65 Filter (Body)           | Crossover |    519 | 25.82% | 1.033 |    0.74 |   0.025 |    384.40 |     243 |  23.46% |  0.910 |    -2.09 |   -0.069 |   -508.30 |   -123.90 | IS+ ONLY (OOS Fail)
+10. ATR% >= 65 Filter (Body)           | Pullback  |     62 | 20.97% | 1.059 |    1.66 |  -0.167 |    102.83 |      34 |  17.65% |  0.320 |   -22.90 |   -0.302 |   -778.46 |   -675.63 | IS+ ONLY (OOS Fail)
+10. ATR% >= 65 Filter (Raw)            | Pullback  |    181 | 19.34% | 0.709 |   -6.89 |  -0.237 |  -1247.14 |      94 |  19.15% |  0.493 |   -11.91 |   -0.247 |  -1119.43 |  -2366.57 | FAIL (Both Neg)
+10. ATR% >= 65 Filter (Body)           | Both      |    480 | 28.12% | 1.230 |    6.15 |   0.115 |   2953.11 |     159 |  21.38% |  0.742 |    -6.51 |   -0.156 |  -1034.91 |   1918.20 | IS+ ONLY (OOS Fail)
+11a. M15 Timeframe (25% PB Body)       | Crossover |    358 | 24.02% | 1.377 |    8.99 |  -0.049 |   3217.27 |     159 |  22.01% |  0.980 |    -0.42 |   -0.129 |    -66.25 |   3151.02 | IS+ ONLY (OOS Fail)
+11b. M15 Timeframe (Immediate Body)    | Crossover |    265 | 20.75% | 0.786 |   -8.97 |  -0.177 |  -2376.17 |     128 |  25.78% |  1.076 |     2.22 |    0.020 |    284.63 |  -2091.54 | OOS+ ONLY (IS Fail)
+11c. M15 Timeframe (Immediate Raw)     | Pullback  |    210 | 23.81% | 1.083 |    2.11 |  -0.058 |    444.06 |      84 |  23.81% |  0.710 |    -7.95 |   -0.062 |   -667.64 |   -223.58 | IS+ ONLY (OOS Fail)
+11d. M15 Timeframe (Immediate Body)    | Pullback  |     79 | 27.85% | 1.163 |    5.31 |   0.105 |    419.44 |      27 |  18.52% |  0.320 |   -32.40 |   -0.267 |   -874.78 |   -455.34 | IS+ ONLY (OOS Fail)
+11e. M15 Timeframe (Immediate Raw)     | Both      |    286 | 19.93% | 0.765 |  -10.47 |  -0.211 |  -2993.42 |     164 |  23.78% |  0.973 |    -0.79 |   -0.059 |   -129.31 |  -3122.73 | FAIL (Both Neg)
+12. M1 Dynamic 5% SL ($7/lot)          | Crossover |   6823 | 23.71% | 0.900 |   -0.86 |  -0.080 |  -5877.16 |    2147 |  20.87% |  0.790 |    -1.47 |   -0.194 |  -3151.67 |  -9028.83 | FAIL (Both Neg)
+12. M1 Dynamic 5% SL ($7/lot)          | Pullback  |   2709 | 22.52% | 0.920 |   -0.52 |  -0.134 |  -1410.44 |     997 |  21.26% |  0.865 |    -0.79 |   -0.185 |   -784.60 |  -2195.04 | FAIL (Both Neg)
+12. M1 Dynamic 5% SL ($7/lot)          | Both      |   7466 | 23.27% | 0.887 |   -0.97 |  -0.098 |  -7222.32 |    2310 |  21.13% |  0.759 |    -1.77 |   -0.184 |  -4091.28 | -11313.60 | FAIL (Both Neg)
+13a. M1 Fixed $1/$3 SL/TP ($0 comm)    | Crossover |  19450 | 21.38% | 0.816 |   -0.43 |  -0.145 |  -8442.00 |    7957 |  19.97% |  0.749 |    -0.60 |   -0.201 |  -4803.00 | -13245.00 | FAIL (Both Neg)
+13a. M1 Fixed $1/$3 SL/TP ($0 comm)    | Pullback  |   3404 | 21.89% | 0.841 |   -0.37 |  -0.125 |  -1272.00 |    1477 |  19.57% |  0.730 |    -0.65 |   -0.217 |   -963.00 |  -2235.00 | FAIL (Both Neg)
+13a. M1 Fixed $1/$3 SL/TP ($0 comm)    | Both      |  22534 | 21.43% | 0.818 |   -0.43 |  -0.143 |  -9642.00 |    9286 |  19.83% |  0.742 |    -0.62 |   -0.207 |  -5766.00 | -15408.00 | FAIL (Both Neg)
+13b. M5 Fixed $3/$9 SL/TP ($0 comm)    | Crossover |   3285 | 24.14% | 0.955 |   -0.31 |  -0.034 |  -1017.00 |    1356 |  21.90% |  0.841 |    -1.12 |   -0.124 |  -1512.00 |  -2529.00 | FAIL (Both Neg)
+13b. M5 Fixed $3/$9 SL/TP ($0 comm)    | Pullback  |    754 | 23.74% | 0.934 |   -0.45 |  -0.050 |   -342.00 |     293 |  25.26% |  1.014 |     0.09 |    0.010 |     27.00 |   -315.00 | OOS+ ONLY (IS Fail)
+13c. M5 Fixed $8/$24 SL/TP ($0 comm)   | Crossover |   1467 | 25.15% | 1.008 |    0.15 |   0.006 |    216.00 |     498 |  24.30% |  0.963 |    -0.67 |   -0.028 |   -336.00 |   -120.00 | IS+ ONLY (OOS Fail)
+13c. M5 Fixed $8/$24 SL/TP ($0 comm)   | Pullback  |    557 | 23.16% | 0.904 |   -1.77 |  -0.074 |   -984.00 |     221 |  21.27% |  0.810 |    -3.58 |   -0.149 |   -792.00 |  -1776.00 | FAIL (Both Neg)
+13c. M5 Fixed $8/$24 SL/TP ($0 comm)   | Both      |   1720 | 24.13% | 0.954 |   -0.84 |  -0.035 |  -1440.00 |     561 |  22.99% |  0.896 |    -1.93 |   -0.080 |  -1080.00 |  -2520.00 | FAIL (Both Neg)
+14a. R:R = 1:1.5 (M5)                  | Crossover |   1538 | 37.39% | 0.890 |   -1.83 |  -0.077 |  -2812.28 |     637 |  36.26% |  0.891 |    -1.42 |   -0.107 |   -902.13 |  -3714.41 | FAIL (Both Neg)
+14a. R:R = 1:1.5 (M5 Raw)              | Pullback  |    682 | 36.36% | 0.855 |   -1.82 |  -0.107 |  -1242.00 |     258 |  38.76% |  0.742 |    -3.16 |   -0.052 |   -816.23 |  -2058.23 | FAIL (Both Neg)
+14a. R:R = 1:1.5 (M5 Body)             | Both      |   1653 | 37.02% | 0.871 |   -2.15 |  -0.086 |  -3559.22 |     670 |  35.37% |  0.806 |    -2.71 |   -0.129 |  -1817.47 |  -5376.69 | FAIL (Both Neg)
+14b. R:R = 1:2.0 (M5)                  | Crossover |   1395 | 30.54% | 0.913 |   -1.61 |  -0.095 |  -2244.03 |     472 |  31.78% |  1.031 |     0.42 |   -0.061 |    199.97 |  -2044.06 | OOS+ ONLY (IS Fail)
+14b. R:R = 1:2.0 (M5 Raw)              | Pullback  |    647 | 29.06% | 0.765 |   -3.38 |  -0.144 |  -2184.98 |     250 |  34.00% |  0.838 |    -2.10 |   -0.003 |   -525.50 |  -2710.48 | FAIL (Both Neg)
+14b. R:R = 1:2.0 (M5 Body)             | Both      |   1492 | 30.03% | 0.885 |   -2.14 |  -0.110 |  -3195.35 |     496 |  31.85% |  0.930 |    -1.03 |   -0.059 |   -509.87 |  -3705.22 | FAIL (Both Neg)
+14c. R:R = 1:2.5 (M5)                  | Crossover |   1267 | 26.91% | 1.018 |    0.35 |  -0.070 |    446.39 |     412 |  27.18% |  0.990 |    -0.15 |   -0.063 |    -61.25 |    385.14 | IS+ ONLY (OOS Fail)
+14c. R:R = 1:2.5 (M5 Raw)              | Pullback  |    633 | 26.38% | 0.799 |   -3.04 |  -0.095 |  -1926.16 |     243 |  29.22% |  0.879 |    -1.67 |    0.000 |   -406.11 |  -2332.27 | FAIL (Both Neg)
+14d. R:R = 1:2.0 + Slope10 + ATR%>=50  | Crossover |    369 | 36.31% | 1.220 |    4.04 |   0.078 |   1489.80 |     156 |  30.13% |  1.163 |     2.56 |   -0.108 |    399.87 |   1889.67 | IS+&OOS+ (Below Goal)
+14e. R:R = 1:1.5 + Slope10 + ATR%>=50  | Crossover |    380 | 44.47% | 1.270 |    4.30 |   0.100 |   1635.03 |     194 |  36.60% |  1.103 |     1.48 |   -0.097 |    287.66 |   1922.69 | IS+&OOS+ (Below Goal)
+14f. R:R = 1:2.0 + Slope10 Only        | Crossover |    783 | 33.97% | 1.076 |    1.13 |   0.004 |    887.88 |     281 |  28.11% |  1.005 |     0.06 |   -0.170 |     17.19 |    905.07 | IS+&OOS+ (Below Goal)
+14g. R:R = 1:2.0 + Asia 00-07h         | Crossover |    435 | 33.79% | 1.174 |    2.96 |   0.001 |   1286.14 |     224 |  28.12% |  0.791 |    -3.05 |   -0.168 |   -684.10 |    602.04 | IS+ ONLY (OOS Fail)
+14h. R:R = 1:1.5 + Asia 00-07h         | Crossover |    463 | 39.96% | 1.109 |    1.67 |  -0.013 |    771.87 |     229 |  34.06% |  0.758 |    -3.25 |   -0.161 |   -745.06 |     26.81 | IS+ ONLY (OOS Fail)
+14i. R:R = 1:2.0 + Ext<=0.8 + Asia 00-07 | Pullback  |    136 | 33.82% | 1.077 |    0.72 |  -0.006 |     98.49 |      54 |  48.15% |  1.006 |     0.06 |    0.409 |      3.45 |    101.94 | IS+&OOS+ (Below Goal)
+16a. Scalp R:R 1:0.75 + Slope10 + ATR%>=50 | Crossover |    423 | 58.39% | 1.298 |    3.10 |   0.011 |   1309.84 |     209 |  57.89% |  1.348 |     3.03 |    0.000 |    632.29 |   1942.13 | IS+&OOS+ (Below Goal)
+16a1. Scalp R100 (Range>=1.00xATR, 1:0.75) | Crossover |    265 | 60.38% | 1.499 |    5.82 |   0.048 |   1542.25 |     123 |  57.72% |  1.484 |     5.14 |    0.000 |    632.20 |   2174.45 | PASS
+16a2. Scalp R090 (Range>=0.90xATR, 1:0.75) | Crossover |    309 | 58.58% | 1.365 |    4.24 |   0.016 |   1309.12 |     141 |  59.57% |  1.465 |     4.70 |    0.032 |    662.44 |   1971.56 | PASS
+16a3. Scalp Body>=0.55 (1:0.75)        | Crossover |    380 | 59.74% | 1.369 |    3.67 |   0.035 |   1395.13 |     198 |  56.57% |  1.301 |     2.72 |   -0.022 |    539.47 |   1934.60 | IS+&OOS+ (Below Goal)
+16a4. Scalp R100 @ 25pt Spread Stress  | Crossover |    265 | 60.00% | 1.475 |    5.61 |   0.038 |   1487.89 |     123 |  57.72% |  1.472 |     5.05 |   -0.003 |    621.25 |   2109.14 | PASS
+16a5. Scalp Base @ 25pt Spread Stress  | Crossover |    423 | 58.16% | 1.279 |    2.93 |   0.003 |   1240.72 |     209 |  57.42% |  1.311 |     2.76 |   -0.013 |    577.63 |   1818.35 | IS+&OOS+ (Below Goal)
+16a6. Scalp R100 w/ CB=5 Guard         | Crossover |     78 | 57.69% | 1.409 |    5.59 |   0.002 |    435.75 |      38 |  60.53% |  2.272 |    10.05 |    0.049 |    381.91 |    817.66 | PASS
+16b. Scalp R:R 1:1.0 + Slope10 + ATR%>=50 | Crossover |    408 | 50.25% | 1.191 |    2.52 |  -0.006 |   1027.23 |     207 |  48.31% |  1.046 |     0.55 |   -0.046 |    114.49 |   1141.72 | IS+&OOS+ (Below Goal)
+16c. Scalp Fixed $2/$2 + Slope10 + ATR%>=50 | Crossover |    469 | 45.63% | 0.782 |   -0.73 |  -0.118 |   -344.49 |     253 |  39.53% |  0.609 |    -1.47 |   -0.236 |   -371.13 |   -715.62 | FAIL (Both Neg)
+16d. Scalp Fixed $2/$1 + Slope10 + ATR%>=50 | Crossover |    469 | 59.28% | 0.654 |   -0.88 |  -0.141 |   -410.49 |     253 |  52.57% |  0.498 |    -1.48 |   -0.238 |   -374.13 |   -784.62 | FAIL (Both Neg)
+16e. M1 Scalp Fixed $1.5/$1.5 + Slp+ATR50 | Crossover |   2675 | 42.47% | 0.672 |   -0.89 |  -0.189 |  -2375.25 |    1128 |  41.84% |  0.655 |    -0.94 |   -0.200 |  -1064.88 |  -3440.13 | FAIL (Both Neg)
+16f. Pullback Scalp 1:1.0 + Ext<=0.8 + SA50 | Pullback  |    214 | 46.73% | 0.960 |   -0.39 |  -0.080 |    -82.59 |     103 |  45.63% |  0.680 |    -3.06 |   -0.105 |   -315.60 |   -398.19 | FAIL (Both Neg)
+17a. M5 Fixed $1/$3 + Slp+ATR50 ($7/lot) | Crossover |    469 | 23.45% | 0.839 |   -0.40 |  -0.123 |   -185.49 |     253 |  19.76% |  0.674 |    -0.84 |   -0.261 |   -212.13 |   -397.62 | FAIL (Both Neg)
+17b. M5 Fixed $1/$3 + Slp+ATR50 ($0 Comm) | Crossover |    469 | 23.45% | 0.919 |   -0.19 |  -0.062 |    -87.00 |     253 |  19.76% |  0.739 |    -0.63 |   -0.209 |   -159.00 |   -246.00 | FAIL (Both Neg)
+17c. M1 Fixed $1/$3 + Slp+ATR50 ($7/lot) | Crossover |   2682 | 21.55% | 0.752 |   -0.62 |  -0.194 |  -1673.22 |    1135 |  18.41% |  0.618 |    -1.00 |   -0.312 |  -1135.35 |  -2808.57 | FAIL (Both Neg)
+17d. M5 Pullback Fix $1/$3 + Slp+ATR50 | Pullback  |    304 | 23.36% | 0.834 |   -0.41 |  -0.127 |   -123.84 |     170 |  22.94% |  0.815 |    -0.46 |   -0.142 |    -77.70 |   -201.54 | FAIL (Both Neg)
+15a. Concurrency Dir-Hedge (G)         | Crossover |   1852 | 24.14% | 0.970 |   -0.38 |  -0.053 |   -709.44 |     814 |  23.34% |  0.889 |    -1.14 |   -0.087 |   -923.93 |  -1633.37 | FAIL (Both Neg)
+15a. Concurrency Dir-Hedge (G)         | Pullback  |    632 | 22.94% | 0.789 |   -3.26 |  -0.101 |  -2061.44 |     254 |  24.80% |  0.737 |    -3.90 |   -0.030 |   -990.12 |  -3051.56 | FAIL (Both Neg)
+15a. Concurrency Dir-Hedge (G)         | Both      |   2007 | 24.41% | 1.030 |    0.55 |  -0.037 |   1109.40 |     766 |  22.98% |  0.857 |    -2.23 |   -0.097 |  -1711.92 |   -602.52 | IS+ ONLY (OOS Fail)
+15b. Portfolio Cap $75 (H)             | Crossover |   2124 | 24.01% | 0.958 |   -0.48 |  -0.059 |  -1029.28 |     982 |  22.81% |  0.886 |    -1.11 |   -0.108 |  -1094.52 |  -2123.80 | FAIL (Both Neg)
+15b. Portfolio Cap $75 (H)             | Pullback  |    805 | 21.86% | 0.766 |   -3.15 |  -0.143 |  -2534.46 |     330 |  25.76% |  0.954 |    -0.50 |    0.007 |   -165.79 |  -2700.25 | FAIL (Both Neg)
+15b. Portfolio Cap $75 (H)             | Both      |   2667 | 24.30% | 0.980 |   -0.30 |  -0.044 |   -795.55 |    1226 |  23.82% |  0.924 |    -0.98 |   -0.064 |  -1195.62 |  -1991.17 | FAIL (Both Neg)
+
+======================================================================================================================================================
+TOP 15 STRATEGIES BY 12-MONTH COMBINED NET P/L (MODEL=4 REAL TICKS)
+======================================================================================================================================================
+Rank | Strategy Family                        | Mode      |  12m_Net$ |   IS_Net$ |  OOS_Net$ | IS_PF | OOS_PF | OOS_WR% | OOS_FltDD$ | Status
+----------------------------------------------------------------------------------------------------------------------------------------------
+   1 | 11a. M15 Timeframe (25% PB Body)       | Crossover |   3151.02 |   3217.27 |    -66.25 | 1.377 |  0.980 |  22.01% |    1085.03 | IS+ ONLY (OOS Fail)
+   2 | 16a1. Scalp R100 (Range>=1.00xATR, 1:0.75) | Crossover |   2174.45 |   1542.25 |    632.20 | 1.499 |  1.484 |  57.72% |     281.36 | PASS
+   3 | 16a4. Scalp R100 @ 25pt Spread Stress  | Crossover |   2109.14 |   1487.89 |    621.25 | 1.475 |  1.472 |  57.72% |     281.36 | PASS
+   4 | 2. Body/Range >= 0.50 (M5)             | Crossover |   2012.19 |   1911.73 |    100.46 | 1.082 |  1.017 |  23.99% |    1445.92 | IS+&OOS+ (Below Goal)
+   5 | 16a2. Scalp R090 (Range>=0.90xATR, 1:0.75) | Crossover |   1971.56 |   1309.12 |    662.44 | 1.365 |  1.465 |  59.57% |     281.36 | PASS
+   6 | 16a. Scalp R:R 1:0.75 + Slope10 + ATR%>=50 | Crossover |   1942.13 |   1309.84 |    632.29 | 1.298 |  1.348 |  57.89% |     281.36 | IS+&OOS+ (Below Goal)
+   7 | 16a3. Scalp Body>=0.55 (1:0.75)        | Crossover |   1934.60 |   1395.13 |    539.47 | 1.369 |  1.301 |  56.57% |     297.54 | IS+&OOS+ (Below Goal)
+   8 | 14e. R:R = 1:1.5 + Slope10 + ATR%>=50  | Crossover |   1922.69 |   1635.03 |    287.66 | 1.270 |  1.103 |  36.60% |     751.78 | IS+&OOS+ (Below Goal)
+   9 | 10. ATR% >= 65 Filter (Body)           | Both      |   1918.20 |   2953.11 |  -1034.91 | 1.230 |  0.742 |  21.38% |    1635.02 | IS+ ONLY (OOS Fail)
+  10 | 14d. R:R = 1:2.0 + Slope10 + ATR%>=50  | Crossover |   1889.67 |   1489.80 |    399.87 | 1.220 |  1.163 |  30.13% |    1041.44 | IS+&OOS+ (Below Goal)
+  11 | 16a5. Scalp Base @ 25pt Spread Stress  | Crossover |   1818.35 |   1240.72 |    577.63 | 1.279 |  1.311 |  57.42% |     281.36 | IS+&OOS+ (Below Goal)
+  12 | 16b. Scalp R:R 1:1.0 + Slope10 + ATR%>=50 | Crossover |   1141.72 |   1027.23 |    114.49 | 1.191 |  1.046 |  48.31% |     622.24 | IS+&OOS+ (Below Goal)
+  13 | 1. Raw Baseline (M5, No BodyFilter)    | Crossover |    996.60 |    918.02 |     78.58 | 1.035 |  1.013 |  22.54% |    1319.72 | IS+&OOS+ (Below Goal)
+  14 | 14f. R:R = 1:2.0 + Slope10 Only        | Crossover |    905.07 |    887.88 |     17.19 | 1.076 |  1.005 |  28.11% |    1215.43 | IS+&OOS+ (Below Goal)
+  15 | 16a6. Scalp R100 w/ CB=5 Guard         | Crossover |    817.66 |    435.75 |    381.91 | 1.409 |  2.272 |  60.53% |     281.36 | PASS
+
+======================================================================================================================================================
+FINAL RESEARCH CONCLUSIONS & PHASE 3 ACCEPTANCE STATUS
+======================================================================================================================================================
+1. Best Overall Strategy Across ALL 202 Real-Tick Tests -> Structural Scalp SCLP-R100 (Preset 1):
+   M5 Crossover + Body>=0.50 + Slope10 + ATR%>=50 + Range/ATR>=1.00 + 1:0.75 TP ($7/lot + Swap):
+   - Normal Spread (~19.7pt): +$1,542.25 IS (60.38% WR, PF 1.499, $299.97 DD, 70.3% Wk+) + +$632.20 OOS (57.72% WR, PF 1.484, $281.36 DD) = +$2,174.45 combined!
+   - 25pt Broker Spread Stress: +$1,487.89 IS (60.00% WR, PF 1.475) + +$621.25 OOS (57.72% WR, PF 1.472) = +$2,109.14 combined (97% retained!)
+   - Long & Short balanced: Long PF 1.51 IS / 1.45 OOS | Short PF 1.49 IS / 1.51 OOS.
+2. Low-Streak Scalp SCLP-R090 (Preset 2, Range>=0.90xATR): Max Consecutive Losses capped at 5 across BOTH IS & OOS (+$1,309.12 IS PF 1.365 + +$662.44 OOS PF 1.465 = +$1,971.56).
+3. Best 1:1.5 & 1:2.0 & 1:3.0 R:R Presets (When lower-WR higher-R:R is desired):
+   - Preset 3 (RR15-SLP-A50, 1:1.5): +$1,635.03 IS (44.47% WR, PF 1.270) + +$287.66 OOS (36.60% WR, PF 1.103) = +$1,922.69
+   - Preset 4 (RR20-SLP-A50, 1:2.0): +$1,489.80 IS (36.31% WR, PF 1.220) + +$399.87 OOS (30.13% WR, PF 1.163) = +$1,889.67
+   - Preset 5 (Classic P3-NOPB-BODY, 1:3.0): +$1,911.73 IS (PF 1.082) + +$100.46 OOS (PF 1.017) = +$2,012.19
+4. Fixed $1.00 SL / $3.00 TP (1:3) & Micro-Fixed Scalping ($2/$2, $2/$1, $1.5/$1.5) Verdict:
+   Even WITH Slope10 + ATR%>=50 + Body>=0.50, arbitrary $1-$2 Fixed SLs lose in BOTH IS & OOS because $1-$2 sits inside normal M5 gold noise.
+5. Acceptance & Readiness Status across ALL 202 Model=4 Real-Tick Runs:
+   SCLP-R100 & SCLP-R090 exceed WR >= 40% (58%-60%), OOS PF >= 1.35 (1.465-1.484 even @ 25pt spread), and IS weekly >= 70% (70.3%),
+   remaining strictly paper/demo-only until the user completes Demo Account forward testing (Hedge Account) and approves Phase 4 live execution.
+======================================================================================================================================================

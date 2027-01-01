@@ -1,0 +1,2 @@
+ExperimentID,MagicNumber,GroupID,TradeIndex,Direction,SignalTime,SubmitTime,RequestedLot,FilledLot,RequestedPrice,FillPrice,SpreadPoints,SignedSlippagePoints,AbsSlippagePoints,SlippagePriceUnits,SignalToSubmitMs,SubmitToResponseMs,TotalLatencyMs,Retcode,RetcodeDesc,PartialFill,RejectReason
+P5-RPT-TEST,419901,1,0,BUY,2026.12.21 00:00:00,2026.12.21 00:00:00,0.01,0.01,3600.00,3600.03,23.0,-3.00,3.00,0.0300,0.200,9.500,9.700,10009,Done,0,

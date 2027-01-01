@@ -1,0 +1,9 @@
+Suite,TestID,Status,Description,Details
+Recovery,R1,PASS,Restart with 0 open positions preserves clean state and bar timestamp,
+Recovery,R2,PASS,Restart restores 3-trade opportunity group metadata cleanly,
+Recovery,R3,PASS,Multi-group next OpportunityID increments safely after restore,
+Recovery,R4,PASS,Closed trade reduces open count from 6 to 5 without recreating phantom trade,
+Recovery,R5,PASS,Remaining lot and partial closed volume tracked consistently,
+Recovery,R6,PASS,Group order comment recovery parses G42_T2 accurately,
+Recovery,R7,PASS,Recovery manager blocks before reconcile and unlocks once ReconcileStartup succeeds,
+Recovery,R8,PASS,External SL modification tracked cleanly via externalStopModifiedCount,

@@ -1,0 +1,42 @@
+﻿
+CS	0	18:32:55.959	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market buy 0.01 XAUUSD sl: 
+3646.32 tp: 3679.45 [done at 3664.45]
+CS	0	18:32:55.959	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market buy 0.01 XAUUSD sl: 
+3646.32 tp: 3679.45 [done at 3664.45]
+CS	0	18:32:55.959	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market buy 0.01 XAUUSD sl: 
+3646.32 tp: 3679.45 [done at 3664.45]
+CS	0	18:32:55.959	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution][PASS] E3: Live Strategy 
+Tester Demo Hedge 3-trade group opens with telemetry
+CS	0	18:32:55.960	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market sell 0.01 position 
+#4 XAUUSD [done at 3656.32]
+CS	0	18:32:55.960	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market sell 0.01 position 
+#3 XAUUSD [done at 3656.32]
+CS	0	18:32:55.960	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market sell 0.01 position 
+#2 XAUUSD [done at 3656.32]
+CS	0	18:32:55.960	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution][PASS] E4: 
+BrokerExecutionEngine CloseGroup closes all 3 positions cleanly
+CS	0	18:32:55.960	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution] SUMMARY: PASS=4 FAIL=0
+CS	0	18:32:55.961	Tester	final balance 2975.61 USD
+CS	0	18:32:55.965	Tester	test Experts\Phase5\Tests\TestPhase5Execution.ex5 on XAUUSD,M5 thread finished
+CS	0	18:33:07.925	Tester	  === Phase 5 Execution Mode & Broker Safety ====
+CS	0	18:33:07.925	Tester	  ExecutionMode=1
+CS	0	18:33:07.925	Tester	  AllowRealAccountExecution=false
+CS	0	18:33:08.687	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Opportunities Total/Acc/Rej: 101/3/98
+CS	0	18:33:08.687	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Total Net P/L (Trades):      43.59
+CS	0	18:33:08.687	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Total Net P/L (Groups):      43.59
+CS	0	18:33:08.687	Tester	final balance 3043.59 USD
+CS	0	18:33:21.181	Tester	  === Phase 5 Execution Mode & Broker Safety ====
+CS	0	18:33:21.181	Tester	  ExecutionMode=1
+CS	0	18:33:21.181	Tester	  AllowRealAccountExecution=false
+CS	0	18:33:21.916	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Opportunities Total/Acc/Rej: 101/3/98
+CS	0	18:33:21.916	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Total Net P/L (Trades):      43.59
+CS	0	18:33:21.916	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Total Net P/L (Groups):      43.59
+CS	0	18:33:21.916	Tester	final balance 3043.59 USD
+CS	0	18:33:34.341	Tester	  === Phase 5 Execution Mode & Broker Safety ====
+CS	0	18:33:34.341	Tester	  ExecutionMode=1
+CS	0	18:33:34.341	Tester	  AllowRealAccountExecution=false
+CS	0	18:33:34.940	XAUUSD_VWAP9EMA_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Total Net P/L (Trades/Grps): 6.77 / 6.77 
+| Diff=0.0000
+CS	0	18:33:34.940	Tester	final balance 3006.77 USD
+
+

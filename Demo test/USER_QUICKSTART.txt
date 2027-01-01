@@ -1,0 +1,30 @@
+﻿XAUUSD PHASE 5 DEMO AUTOBOT - USER QUICKSTART (100% PRIVATE ON YOUR DEVICE)
+===========================================================================
+
+PRIVACY GUARANTEE:
+- Runs 100% locally on your own Windows PC / VPS and your own MT5 Demo account.
+- Zero developer cloud servers: nobody else can see your balance, trades, or PIN.
+- Demo Safety Lock active: Real-money accounts remain blocked in Phase 5.
+
+FIRST-TIME SETUP (DO ONCE):
+1. Double-click Setup_Demo_Bot.bat (select your PIN, default 2026).
+2. Open MetaTrader 5 logged into your DEMO Hedge account:
+   - Open two XAUUSD M5 charts.
+   - Chart 1: Drag Experts -> XAUUSD_DemoApp -> XAUUSD_EMA50_Phase5EA (Load EMA50_Phase5_Demo.set).
+   - Chart 2: Drag Experts -> XAUUSD_DemoApp -> XAUUSD_VWAP9EMA_Phase5EA (Load VWAP9EMA_Phase5_Demo.set).
+   - Turn MT5 toolbar "Algo Trading" button ON (Green).
+   (MT5 remembers attached charts across restarts.)
+
+DAILY AUTO-TRADING & MOBILE / DESKTOP APP:
+1. Double-click Start_XAUUSD_Bot_App.bat
+   - Opens a clean standalone Desktop App window automatically.
+   - Shows Mobile URL (http://<Your-WiFi-IP>:8500) to open in Android/iPhone browser.
+   - On Phone Chrome/Safari: tap "Add to Home Screen" for a mobile app icon.
+2. Inside the App:
+   - Use ON/OFF switch buttons to run EMA50 & VWAP independently or Combined.
+   - Tap any of the 4 Mode Cards (London Off Normal, London Liquidity Only, Hybrid, Overlap VWAP).
+   - Adjust Lot Size and R:R freely with - / + steppers and click "Apply Lot & R:R".
+3. Free Outside-WiFi Mobile Access (Rs.0):
+   - Install free Tailscale on PC and Mobile and open http://<Tailscale-IP>:8500.
+   - Enter your MT5 Mobile MetaQuotes ID inside MT5 Desktop (Tools -> Options -> Notifications)
+     to receive instant trade push alerts on your phone.

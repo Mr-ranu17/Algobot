@@ -1,0 +1,26 @@
+; Phase 5 Paper-Safe Fallback Configuration — EMA50 Primary (Magic 410000)
+; ExecutionMode=0 (Internal Paper Engine, zero broker orders reachable)
+ExecutionMode=0
+AllowRealAccountExecution=false
+RequireDemoAccountOnly=true
+MagicNumber=410000
+TradingProfile=2
+ExperimentPreset=1
+ExperimentID=EMA50-P5-PAPERSAFE
+EnablePaperTrading=true
+EnableTrading=true
+LotSizePerTrade=0.01
+TradesPerOpportunity=3
+MaxSimultaneousGroups=3
+EnableMaxSpreadFilter=true
+MaxAllowedSpreadPoints=50.0
+EnablePortfolioOpenRiskCap=true
+MaxPortfolioOpenRiskMoney=100.0
+EnableSharedCrossEARiskCap=true
+MaxSharedAccountOpenRiskMoney=200.0
+EnableMaxDailyLoss=true
+MaxDailyLossMoney=150.0
+MaximumConsecutiveLosingGroups=3
+ResetConsecutiveLossStop=false
+CommissionPerLotRoundTrip=7.0
+SimulateOvernightSwap=true

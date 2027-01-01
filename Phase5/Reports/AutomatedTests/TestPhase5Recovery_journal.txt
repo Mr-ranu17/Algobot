@@ -1,0 +1,37 @@
+﻿
+CS	0	18:23:15.602	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R1: Restart with 0 
+open positions preserves clean state and bar timestamp
+CS	0	18:23:15.603	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R2: Restart restores 
+3-trade opportunity group metadata cleanly
+CS	0	18:23:15.603	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R3: Multi-group next 
+OpportunityID increments safely after restore
+CS	0	18:23:15.603	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R4: Closed trade 
+reduces open count from 6 to 5 without recreating phantom trade
+CS	0	18:23:15.603	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R5: Remaining lot 
+and partial closed volume tracked consistently
+CS	0	18:23:15.604	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R6: Group order 
+comment recovery parses G42_T2 accurately
+CS	0	18:23:15.604	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R7: Recovery manager 
+blocks before reconcile and unlocks once ReconcileStartup succeeds
+CS	0	18:23:15.604	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R8: External SL 
+modification tracked cleanly via externalStopModifiedCount
+CS	0	18:23:15.604	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery] SUMMARY: PASS=8 FAIL=0
+CS	0	18:29:22.204	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R1: Restart with 0 
+open positions preserves clean state and bar timestamp
+CS	0	18:29:22.205	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R2: Restart restores 
+3-trade opportunity group metadata cleanly
+CS	0	18:29:22.205	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R3: Multi-group next 
+OpportunityID increments safely after restore
+CS	0	18:29:22.205	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R4: Closed trade 
+reduces open count from 6 to 5 without recreating phantom trade
+CS	0	18:29:22.205	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R5: Remaining lot 
+and partial closed volume tracked consistently
+CS	0	18:29:22.205	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R6: Group order 
+comment recovery parses G42_T2 accurately
+CS	0	18:29:22.205	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R7: Recovery manager 
+blocks before reconcile and unlocks once ReconcileStartup succeeds
+CS	0	18:29:22.205	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery][PASS] R8: External SL 
+modification tracked cleanly via externalStopModifiedCount
+CS	0	18:29:22.205	TestPhase5Recovery (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Recovery] SUMMARY: PASS=8 FAIL=0
+
+

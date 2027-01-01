@@ -1,0 +1,20 @@
+; Phase 5 Paper-Safe Fallback Configuration — VWAP + 9 EMA Companion (Magic 430000)
+; ExecutionMode=0 (Internal Paper Engine, zero broker orders reachable)
+ExecutionMode=0
+AllowRealAccountExecution=false
+RequireDemoAccountOnly=true
+MagicNumber=430000
+StrategyPreset=1
+ExperimentID=VWAP9-P5-PAPERSAFE
+EnableTrading=true
+MaxAllowedSpreadPoints=35.0
+EnablePortfolioOpenRiskCap=true
+MaxPortfolioOpenRiskMoney=100.0
+EnableSharedCrossEARiskCap=true
+MaxSharedAccountOpenRiskMoney=200.0
+EnableMaxDailyLoss=true
+MaxDailyLossMoney=100.0
+MaximumConsecutiveLosses=3
+ResetConsecutiveLossStop=false
+CommissionPerLotRoundTrip=7.0
+SimulateOvernightSwap=true

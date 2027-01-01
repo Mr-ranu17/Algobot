@@ -1,0 +1,12 @@
+{
+  "commandSeq": 7,
+  "enableTrading": false,
+  "profileOrPreset": 5,
+  "experimentPreset": 5,
+  "lotSize": 9.50,
+  "useCustomRR": true,
+  "riskRewardRatio": 12.0,
+  "resetLossStop": true,
+  "emergencyCloseAll": false,
+  "sourceClient": "Mobile"
+}

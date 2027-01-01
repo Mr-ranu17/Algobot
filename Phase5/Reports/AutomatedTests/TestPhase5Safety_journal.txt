@@ -1,0 +1,45 @@
+﻿
+CS	0	18:22:52.163	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S1: Paper mode permitted 
+on any account/permission state
+CS	0	18:22:52.163	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S2: Netting account 
+rejected in Broker mode (Account margin mode is RETAIL_NETTING; Phase 5 broker execution requires Hedge account 
+(RETAIL_HEDGING))
+CS	0	18:22:52.163	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S3: Exchange account 
+rejected in Broker mode (Account margin mode is EXCHANGE; Phase 5 broker execution requires Hedge account 
+(RETAIL_HEDGING))
+CS	0	18:22:52.163	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S4: Real account blocked 
+when AllowRealAccountExecution=false (REAL account execution blocked: AllowRealAccountExecution=false)
+CS	0	18:22:52.163	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S5: Real account blocked 
+by Phase 5 RequireDemoAccountOnly=true lock (Phase 5 Demo-Only lock active: Account trade mode (REAL) rejected)
+CS	0	18:22:52.163	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S6: Contest account 
+blocked by RequireDemoAccountOnly=true (Phase 5 Demo-Only lock active: Account trade mode (CONTEST) rejected)
+CS	0	18:22:52.163	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S7: Valid Demo Hedge 
+account approved cleanly
+CS	0	18:22:52.163	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S8: Volume below 
+SYMBOL_VOLUME_MIN rejected rather than upscaled (Lot size outside symbol volume bounds [0.0100, 100.0000])
+CS	0	18:22:52.163	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S9: Invalid BUY SL above 
+entry rejected without silent widening (BUY SL (3648.56) must be strictly below Bid (3647.33))
+CS	0	18:22:52.163	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety] SUMMARY: PASS=9 FAIL=0
+CS	0	18:27:44.516	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S1: Paper mode permitted 
+on any account/permission state
+CS	0	18:27:44.516	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S2: Netting account 
+rejected in Broker mode (Account margin mode is RETAIL_NETTING; Phase 5 broker execution requires Hedge account 
+(RETAIL_HEDGING))
+CS	0	18:27:44.516	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S3: Exchange account 
+rejected in Broker mode (Account margin mode is EXCHANGE; Phase 5 broker execution requires Hedge account 
+(RETAIL_HEDGING))
+CS	0	18:27:44.516	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S4: Real account blocked 
+when AllowRealAccountExecution=false (REAL account execution blocked: AllowRealAccountExecution=false)
+CS	0	18:27:44.516	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S5: Real account blocked 
+by Phase 5 RequireDemoAccountOnly=true lock (Phase 5 Demo-Only lock active: Account trade mode (REAL) rejected)
+CS	0	18:27:44.516	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S6: Contest account 
+blocked by RequireDemoAccountOnly=true (Phase 5 Demo-Only lock active: Account trade mode (CONTEST) rejected)
+CS	0	18:27:44.516	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S7: Valid Demo Hedge 
+account approved cleanly
+CS	0	18:27:44.516	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S8: Volume below 
+SYMBOL_VOLUME_MIN rejected rather than upscaled (Lot size outside symbol volume bounds [0.0100, 100.0000])
+CS	0	18:27:44.516	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety][PASS] S9: Invalid BUY SL above 
+entry rejected without silent widening (BUY SL (3648.56) must be strictly below Bid (3647.33))
+CS	0	18:27:44.516	TestPhase5Safety (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Safety] SUMMARY: PASS=9 FAIL=0
+
+

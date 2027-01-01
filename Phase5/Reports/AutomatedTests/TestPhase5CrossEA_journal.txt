@@ -1,0 +1,21 @@
+﻿
+CS	0	18:23:26.442	TestPhase5CrossEA (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5CrossEA][PASS] C1: Managed Phase 5 EA 
+MagicNumbers reside in [410000..439999]; manual/unrelated Magic excluded
+CS	0	18:23:26.442	TestPhase5CrossEA (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5CrossEA][PASS] C2: Per-strategy 
+portfolio open risk cap blocks $60+$45 > $100 (Projected strategy open risk ($105.21) exceeds portfolio cap ($100.00))
+CS	0	18:23:26.442	TestPhase5CrossEA (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5CrossEA][PASS] C3: Daily loss halt 
+($105 >= $100 limit) blocks new VWAP entries cleanly (Daily loss limit reached ($-105.00))
+CS	0	18:23:26.442	TestPhase5CrossEA (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5CrossEA][PASS] C4: Separate Magic 
+namespaces distinct across EMA50 (410000), Held Scalping (420000), VWAP9EMA (430000)
+CS	0	18:23:26.442	TestPhase5CrossEA (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5CrossEA] SUMMARY: PASS=4 FAIL=0
+CS	0	18:31:08.372	TestPhase5CrossEA (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5CrossEA][PASS] C1: Managed Phase 5 EA 
+MagicNumbers reside in [410000..439999]; manual/unrelated Magic excluded
+CS	0	18:31:08.372	TestPhase5CrossEA (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5CrossEA][PASS] C2: Per-strategy 
+portfolio open risk cap blocks $60+$45 > $100 (Projected strategy open risk ($105.21) exceeds portfolio cap ($100.00))
+CS	0	18:31:08.372	TestPhase5CrossEA (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5CrossEA][PASS] C3: Daily loss halt 
+($105 >= $100 limit) blocks new VWAP entries cleanly (Daily loss limit reached ($-105.00))
+CS	0	18:31:08.372	TestPhase5CrossEA (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5CrossEA][PASS] C4: Separate Magic 
+namespaces distinct across EMA50 (410000), Held Scalping (420000), VWAP9EMA (430000)
+CS	0	18:31:08.372	TestPhase5CrossEA (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5CrossEA] SUMMARY: PASS=4 FAIL=0
+
+

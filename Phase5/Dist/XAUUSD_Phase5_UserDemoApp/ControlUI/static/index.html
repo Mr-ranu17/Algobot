@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b111c" />
+  <link rel="manifest" href="/manifest.json" />
+  <title>XAUUSD AutoBot App</title>
+  <style>
+    :root {
+      --bg: #0b111c;
+      --card: #131c2e;
+      --card-2: #19243b;
+      --border: #263452;
+      --text: #eef3fb;
+      --muted: #8fa0be;
+      --green: #16c784;
+      --red: #ea3943;
+      --amber: #f5b400;
+      --blue: #3b82f6;
+      --r: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    .hidden { display: none !important; }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .brand { font-size: 19px; font-weight: 700; letter-spacing: -0.2px; }
+    .badge-demo {
+      display: inline-block;
+      margin-top: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffd966;
+      background: rgba(245, 180, 0, 0.14);
+      border: 1px solid rgba(245, 180, 0, 0.4);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .dot.ok { background: var(--green); box-shadow: 0 0 8px var(--green); }
+    .dot.err { background: var(--red); }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+    .stat .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
+    .stat .val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+    .sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Clickable Bot Cards (Select to Expand/Customize) */
+    .bot-list { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 580px) { .bot-list { grid-template-columns: 1fr 1fr; } }
+    .bot-card {
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .bot-card:hover { border-color: #466094; }
+    .bot-card.selected {
+      border-color: var(--blue);
+      background: rgba(59, 130, 246, 0.15);
+    }
+    .bot-name { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .sel-tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      display: none;
+    }
+    .bot-card.selected .sel-tag { display: inline-block; }
+    .bot-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    .switch { position: relative; display: inline-block; width: 52px; height: 29px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #3b4761;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 23px;
+      width: 23px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--green); }
+    .switch input:checked + .slider:before { transform: translateX(23px); }
+
+    .op-bar { display: flex; gap: 8px; margin-top: 10px; }
+    .op-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .op-btn.active { background: rgba(59, 130, 246, 0.22); border-color: var(--blue); color: #fff; }
+
+    /* Focused Bot Info Grid */
+    .bot-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 580px) { .bot-metrics { grid-template-columns: repeat(4, 1fr); } }
+    .bm-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .bm-box span { display: block; font-size: 11px; color: var(--muted); }
+    .bm-box strong { font-size: 14px; }
+
+    /* Mode Cards inside Selected Bot */
+    .mode-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin-bottom: 14px; }
+    @media (min-width: 560px) { .mode-grid { grid-template-columns: repeat(3, 1fr); } }
+    .mode-grid.two { grid-template-columns: 1fr; }
+    @media (min-width: 560px) { .mode-grid.two { grid-template-columns: 1fr 1fr; } }
+
+    .mode-card {
+      text-align: left;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .mode-card:hover { border-color: #4c6496; }
+    .mode-card.active {
+      border-color: var(--blue);
+      background: rgba(59, 130, 246, 0.18);
+      box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.35);
+    }
+    .mode-card .m-title { font-size: 13px; font-weight: 700; }
+    .mode-card .m-desc { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+    /* Continuous Numeric Steppers */
+    .adj-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 560px) { .adj-grid { grid-template-columns: 1fr 1fr; } }
+    .adj-box label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .stepper { display: flex; gap: 6px; align-items: center; }
+    .step-btn {
+      width: 44px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    input[type="number"], input[type="password"] {
+      width: 100%;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 15px;
+      outline: none;
+    }
+    input:focus { border-color: var(--blue); }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 11px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--blue); color: #fff; margin-top: 12px; }
+    .btn-amber { background: rgba(245, 180, 0, 0.16); border: 1px solid var(--amber); color: #ffd966; }
+    .btn-danger { background: rgba(234, 57, 67, 0.15); border: 1px solid var(--red); color: #ff8e94; }
+    .btn-ghost {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .safety-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .info-row { font-size: 12px; color: var(--muted); margin-top: 8px; word-break: break-word; }
+
+    .login-card {
+      max-width: 380px;
+      margin: 72px auto;
+      text-align: center;
+      padding: 24px 20px;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1d2b46;
+      border: 1px solid var(--blue);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+      z-index: 99;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+    .drawer-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
+    th, td { text-align: left; padding: 6px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div id="loginView" class="section login-card">
+      <div style="font-size:20px;font-weight:700;margin-bottom:6px;">XAUUSD AutoBot App</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:18px;">Private Demo Control (Mobile &amp; Desktop)</div>
+      <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter PIN (default: 2026)"
+             onkeydown="if(event.key==='Enter')doLogin()" style="margin-bottom:12px;" />
+      <button class="btn btn-primary" style="margin-top:0" onclick="doLogin()">Unlock</button>
+      <div id="loginErr" class="neg" style="font-size:12px;margin-top:10px;"></div>
+    </div>
+
+    <div id="appView" class="hidden">
+      <div class="header">
+        <div>
+          <div class="brand">XAUUSD AutoBot</div>
+          <span class="badge-demo">DEMO SAFE • PRIVATE</span>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          <span class="pill"><span id="connDot" class="dot"></span><span id="connText">Connecting</span></span>
+          <button class="btn-ghost" onclick="doLogout()">Lock</button>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="stat"><div class="lbl">Balance</div><div class="val" id="acctBal">--</div></div>
+        <div class="stat"><div class="lbl">Total Net P/L</div><div class="val" id="totNet">--</div></div>
+        <div class="stat"><div class="lbl">Total Open</div><div class="val" id="totOpen">--</div></div>
+      </div>
+
+      <!-- STEP 1: Tap a Bot Card to Open & Customize ONLY that Bot -->
+      <div class="section">
+        <div class="sec-title">
+          <span>Tap a Bot to Customize</span>
+          <span style="font-size:11px;color:#60a5fa;" id="opModeLabel">Independent / Combined</span>
+        </div>
+        <div class="bot-list">
+          <div class="bot-card" id="botCard-ema50" onclick="selectBot('ema50')">
+            <div>
+              <div class="bot-name">EMA50 Bot <span class="sel-tag">OPEN</span></div>
+              <div class="bot-sub" id="emaSub">Tap to open &amp; customize</div>
+            </div>
+            <label class="switch" onclick="event.stopPropagation()">
+              <input id="swEma" type="checkbox" checked onchange="toggleBot('ema50', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="bot-card" id="botCard-vwap" onclick="selectBot('vwap')">
+            <div>
+              <div class="bot-name">VWAP + 9 EMA Bot <span class="sel-tag">OPEN</span></div>
+              <div class="bot-sub" id="vwapSub">Tap to open &amp; customize</div>
+            </div>
+            <label class="switch" onclick="event.stopPropagation()">
+              <input id="swVwap" type="checkbox" onchange="toggleBot('vwap', this.checked)" />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="op-bar">
+          <button id="opSolo" class="op-btn" onclick="setRunMode('solo')">Run Selected Only</button>
+          <button id="opBoth" class="op-btn" onclick="setRunMode('both')">Combined (Both ON)</button>
+        </div>
+      </div>
+
+      <!-- STEP 2: Focused Bot Info & Customization Panel (Hidden until a bot card is clicked) -->
+      <div class="section hidden" id="focusedPanel">
+        <div class="sec-title">
+          <span id="focusTitle">Bot Info &amp; Settings</span>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <span id="focusStatusPill" style="font-size:11px;color:var(--green);">--</span>
+            <button class="btn-ghost" style="padding:3px 9px;font-size:11px;" onclick="selectBot(null)">Hide</button>
+          </div>
+        </div>
+
+        <div class="bot-metrics">
+          <div class="bm-box"><span>Net P/L (Float)</span><strong id="fNet">$0.00</strong></div>
+          <div class="bm-box"><span>Open Trades</span><strong id="fOpen">0</strong></div>
+          <div class="bm-box"><span>Win / Loss</span><strong id="fWL">0 / 0</strong></div>
+          <div class="bm-box"><span>Loss Streak</span><strong id="fStreak">0 / 3</strong></div>
+        </div>
+
+        <!-- EMA50 Modes (Visible ONLY when EMA50 card is clicked) -->
+        <div id="modes-ema50">
+          <div class="sec-title"><span>EMA50 Strategy Mode</span></div>
+          <div class="mode-grid">
+            <button class="mode-card" id="emaMode-2" onclick="selectBotMode('ema50', 2)">
+              <div class="m-title">1. London Off Normal</div>
+              <div class="m-desc">Skips London (10-14 EET); trades rest of 24h</div>
+            </button>
+            <button class="mode-card" id="emaMode-5" onclick="selectBotMode('ema50', 5)">
+              <div class="m-title">2. London Liquidity Only</div>
+              <div class="m-desc">Trades stop-sweeps strictly in London (10-14 EET)</div>
+            </button>
+            <button class="mode-card" id="emaMode-3" onclick="selectBotMode('ema50', 3)">
+              <div class="m-title">3. Hybrid</div>
+              <div class="m-desc">Normal hours + London Liquidity switch (10-14 EET)</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- VWAP Modes (Visible ONLY when VWAP card is clicked) -->
+        <div id="modes-vwap" class="hidden">
+          <div class="sec-title"><span>VWAP + 9 EMA Strategy Mode</span></div>
+          <div class="mode-grid two">
+            <button class="mode-card" id="vwapMode-1" onclick="selectBotMode('vwap', 1)">
+              <div class="m-title">Overlap Mode (VWAP)</div>
+              <div class="m-desc">London 10 VWAP + Overlap 15-19 EET (ATR >= $5)</div>
+            </button>
+            <button class="mode-card" id="vwapMode-4" onclick="selectBotMode('vwap', 4)">
+              <div class="m-title">Baseline 24/7</div>
+              <div class="m-desc">Midnight VWAP reset across all hours</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Independent Lot & R:R Steppers for Focused Bot -->
+        <div class="adj-grid">
+          <div class="adj-box">
+            <label><span id="lblBotLot">EMA50</span> Lot Size (<span id="lotRangeLbl">0.01 - 0.10</span>)</label>
+            <div class="stepper">
+              <button class="step-btn" onclick="adjustNum('inpLot', -0.01, 2, 'lot')">-</button>
+              <input id="inpLot" type="number" step="0.01" min="0.01" max="0.10" value="0.01" />
+              <button class="step-btn" onclick="adjustNum('inpLot', 0.01, 2, 'lot')">+</button>
+            </div>
+          </div>
+          <div class="adj-box">
+            <label><span id="lblBotRR">EMA50</span> R:R Ratio (<span id="rrRangeLbl">0.25 - 5.00</span>)</label>
+            <div class="stepper">
+              <button class="step-btn" onclick="adjustNum('inpRR', -0.05, 2, 'rr')">-</button>
+              <input id="inpRR" type="number" step="0.05" min="0.25" max="5.00" value="0.75" />
+              <button class="step-btn" onclick="adjustNum('inpRR', 0.05, 2, 'rr')">+</button>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnApplyBot" onclick="applyFocusedBot()">Save EMA50 Settings</button>
+
+        <div class="safety-row">
+          <button class="btn btn-amber" id="btnResetBot" onclick="resetFocusedBot()">Reset Streak</button>
+          <button class="btn btn-danger" id="btnCloseBot" onclick="closeFocusedBot()">Close Open Trades</button>
+        </div>
+
+        <div class="info-row" id="fReject">Last Reject: None</div>
+      </div>
+
+      <!-- Collapsible Activity Log -->
+      <div class="section">
+        <button class="drawer-btn" onclick="toggleAudit()">
+          <span>Recent Remote Actions</span>
+          <span id="auditArrow">Show</span>
+        </button>
+        <div id="auditWrap" class="hidden" style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Time</th><th>Dev</th><th>Bot</th><th>ON</th><th>Mode</th><th>Lot</th><th>R:R</th></tr></thead>
+            <tbody id="auditBody"><tr><td colspan="7" style="color:var(--muted);">No commands yet.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    let latestState = null;
+    let pollTimer = null;
+    let activeBot = null; // Hidden until user clicks a bot card
+    const loadedBotInputs = { ema50: false, vwap: false };
+    const draftInputs = {
+      ema50: { lot: 0.01, rr: 0.75, profile: 2, dirty: false },
+      vwap: { lot: 0.01, rr: 2.00, profile: 1, dirty: false }
+    };
+
+    const isMobile = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+    const clientTag = isMobile ? "Mobile" : "Desktop";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.style.display = "none"; }, 2600);
+    }
+
+    function toggleAudit() {
+      const w = document.getElementById("auditWrap");
+      const hidden = w.classList.toggle("hidden");
+      document.getElementById("auditArrow").textContent = hidden ? "Show" : "Hide";
+    }
+
+    async function doLogin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      const err = document.getElementById("loginErr");
+      err.textContent = "";
+      try {
+        const res = await fetch("/api/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ pin })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) { err.textContent = data.error || "Invalid PIN"; return; }
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("appView").classList.remove("hidden");
+        await fetchState();
+        if (!pollTimer) pollTimer = setInterval(fetchState, 2500);
+      } catch (e) { err.textContent = e.message; }
+    }
+
+    async function doLogout() {
+      await fetch("/api/logout", { method: "POST" });
+      clearInterval(pollTimer);
+      pollTimer = null;
+      document.getElementById("appView").classList.add("hidden");
+      document.getElementById("loginView").classList.remove("hidden");
+    }
+
+    function syncDraftFromDom() {
+      if (!activeBot) return;
+      const lv = parseFloat(document.getElementById("inpLot").value);
+      const rv = parseFloat(document.getElementById("inpRR").value);
+      if (!isNaN(lv)) draftInputs[activeBot].lot = lv;
+      if (!isNaN(rv)) draftInputs[activeBot].rr = rv;
+    }
+
+    function loadFocusedInputsToDom() {
+      if (!activeBot) return;
+      const d = draftInputs[activeBot];
+      document.getElementById("inpLot").value = Number(d.lot).toFixed(2);
+      document.getElementById("inpRR").value = Number(d.rr).toFixed(2);
+    }
+
+    function selectBot(ea) {
+      if (activeBot) syncDraftFromDom();
+      if (!ea || activeBot === ea) {
+        activeBot = null;
+        document.getElementById("botCard-ema50").classList.remove("selected");
+        document.getElementById("botCard-vwap").classList.remove("selected");
+        document.getElementById("focusedPanel").classList.add("hidden");
+        return;
+      }
+
+      activeBot = ea;
+      document.getElementById("botCard-ema50").classList.toggle("selected", ea === "ema50");
+      document.getElementById("botCard-vwap").classList.toggle("selected", ea === "vwap");
+      document.getElementById("focusedPanel").classList.remove("hidden");
+      document.getElementById("modes-ema50").classList.toggle("hidden", ea !== "ema50");
+      document.getElementById("modes-vwap").classList.toggle("hidden", ea !== "vwap");
+
+      const name = ea === "ema50" ? "EMA50 Bot (#410000)" : "VWAP + 9 EMA Bot (#430000)";
+      const shortName = ea === "ema50" ? "EMA50" : "VWAP";
+      document.getElementById("focusTitle").textContent = name + " — Info & Settings";
+      document.getElementById("lblBotLot").textContent = shortName;
+      document.getElementById("lblBotRR").textContent = shortName;
+      document.getElementById("btnApplyBot").textContent = "Save " + shortName + " Settings";
+      document.getElementById("btnResetBot").textContent = "Reset " + shortName + " Streak";
+      document.getElementById("btnCloseBot").textContent = "Close " + shortName + " Open";
+
+      loadFocusedInputsToDom();
+      renderFocusedDetails();
+    }
+
+    function adjustNum(id, delta, decimals, kind) {
+      if (!activeBot) return;
+      const el = document.getElementById(id);
+      const b = (latestState && latestState.bounds) || { lotMin: 0.01, lotMax: 0.10, rrMin: 0.25, rrMax: 5.0 };
+      const minV = kind === "lot" ? b.lotMin : b.rrMin;
+      const maxV = kind === "lot" ? b.lotMax : b.rrMax;
+      const next = Math.max(minV, Math.min(maxV, (parseFloat(el.value) || minV) + delta));
+      el.value = next.toFixed(decimals);
+      syncDraftFromDom();
+      draftInputs[activeBot].dirty = true;
+    }
+
+    document.getElementById("inpLot").addEventListener("input", () => { if (!activeBot) return; syncDraftFromDom(); draftInputs[activeBot].dirty = true; });
+    document.getElementById("inpRR").addEventListener("input", () => { if (!activeBot) return; syncDraftFromDom(); draftInputs[activeBot].dirty = true; });
+
+    async function postCmd(ea, overrides) {
+      const st = latestState?.eas?.[ea]?.status || {};
+      const d = draftInputs[ea];
+      const payload = {
+        ea,
+        enableTrading: overrides.enableTrading !== undefined ? overrides.enableTrading : !!st.enableTrading,
+        profileOrPreset: overrides.profileOrPreset !== undefined ? overrides.profileOrPreset : (st.activeProfile ?? d.profile),
+        experimentPreset: overrides.experimentPreset !== undefined ? overrides.experimentPreset : (st.experimentPreset ?? 1),
+        lotSize: overrides.lotSize !== undefined ? overrides.lotSize : d.lot,
+        useCustomRR: overrides.useCustomRR !== undefined ? overrides.useCustomRR : !!st.useCustomRR,
+        riskRewardRatio: overrides.riskRewardRatio !== undefined ? overrides.riskRewardRatio : d.rr,
+        resetLossStop: !!overrides.resetLossStop,
+        emergencyCloseAll: !!overrides.emergencyCloseAll,
+        sourceClient: clientTag
+      };
+      const res = await fetch("/api/command", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Command rejected");
+      return data;
+    }
+
+    async function toggleBot(ea, on) {
+      try {
+        await postCmd(ea, { enableTrading: on });
+        showToast(ea.toUpperCase() + (on ? " switched ON" : " paused"));
+        setTimeout(fetchState, 500);
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function setRunMode(mode) {
+      try {
+        if (mode === "both") {
+          await Promise.all([
+            postCmd("ema50", { enableTrading: true }),
+            postCmd("vwap", { enableTrading: true })
+          ]);
+          showToast("Combined: Both EMA50 & VWAP ON");
+        } else {
+          if (!activeBot) {
+            showToast("Tap a bot card first to run it solo");
+            return;
+          }
+          const other = activeBot === "ema50" ? "vwap" : "ema50";
+          await Promise.all([
+            postCmd(activeBot, { enableTrading: true }),
+            postCmd(other, { enableTrading: false })
+          ]);
+          showToast("Independent: Only " + activeBot.toUpperCase() + " ON");
+        }
+        setTimeout(fetchState, 500);
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function selectBotMode(ea, profileVal) {
+      draftInputs[ea].profile = profileVal;
+      try {
+        await postCmd(ea, { profileOrPreset: profileVal, enableTrading: true });
+        showToast(ea.toUpperCase() + " mode updated & ON");
+        setTimeout(fetchState, 500);
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function applyFocusedBot() {
+      syncDraftFromDom();
+      const d = draftInputs[activeBot];
+      try {
+        await postCmd(activeBot, {
+          lotSize: d.lot,
+          useCustomRR: true,
+          riskRewardRatio: d.rr
+        });
+        d.dirty = false;
+        showToast("Saved " + activeBot.toUpperCase() + ": Lot " + d.lot.toFixed(2) + ", R:R 1:" + d.rr.toFixed(2));
+        setTimeout(fetchState, 500);
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function resetFocusedBot() {
+      try {
+        await postCmd(activeBot, { resetLossStop: true });
+        showToast("Loss streak reset sent for " + activeBot.toUpperCase());
+        setTimeout(fetchState, 500);
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function closeFocusedBot() {
+      if (!window.confirm("Close ALL open trades for " + activeBot.toUpperCase() + " only?")) return;
+      try {
+        await postCmd(activeBot, { emergencyCloseAll: true });
+        showToast("Emergency Close sent to " + activeBot.toUpperCase());
+        setTimeout(fetchState, 500);
+      } catch (e) { showToast(e.message); }
+    }
+
+    function renderFocusedDetails() {
+      if (!activeBot) return;
+      const entry = latestState?.eas?.[activeBot];
+      const st = entry?.status;
+      if (!st) {
+        document.getElementById("focusStatusPill").textContent = "Waiting for MT5";
+        document.getElementById("focusStatusPill").style.color = "var(--amber)";
+        document.getElementById("fNet").textContent = "--";
+        document.getElementById("fOpen").textContent = "--";
+        document.getElementById("fWL").textContent = "--";
+        document.getElementById("fStreak").textContent = "--";
+        document.getElementById("fReject").textContent = "Last Reject: Waiting for MT5 heartbeat...";
+      } else {
+        document.getElementById("focusStatusPill").textContent = st.eaStatusText;
+        document.getElementById("focusStatusPill").style.color = st.enableTrading ? "var(--green)" : "var(--amber)";
+        document.getElementById("fNet").textContent = "$" + Number(st.realizedNetPL).toFixed(2) + " ($" + Number(st.floatingPL).toFixed(2) + ")";
+        document.getElementById("fOpen").textContent = st.openPositions + " (" + st.pendingGroups + " grp)";
+        document.getElementById("fWL").textContent = st.winningOpps + "W / " + st.losingOpps + "L";
+        document.getElementById("fStreak").textContent = st.lossStreak + " / " + st.maxLossStreak;
+        document.getElementById("fReject").textContent = "Last Reject: " + (st.lastRejectReason || "None");
+      }
+
+      if (activeBot === "ema50") {
+        const p = st ? st.activeProfile : draftInputs.ema50.profile;
+        [2, 5, 3].forEach(id => {
+          const el = document.getElementById("emaMode-" + id);
+          if (el) el.classList.toggle("active", p === id);
+        });
+      } else {
+        const p = st ? st.activeProfile : draftInputs.vwap.profile;
+        [1, 4].forEach(id => {
+          const el = document.getElementById("vwapMode-" + id);
+          if (el) el.classList.toggle("active", p === id);
+        });
+      }
+    }
+
+    async function fetchState() {
+      try {
+        const res = await fetch("/api/state");
+        if (res.status === 401) {
+          document.getElementById("appView").classList.add("hidden");
+          document.getElementById("loginView").classList.remove("hidden");
+          return;
+        }
+        const data = await res.json();
+        latestState = data;
+
+        const b = data.bounds;
+        document.getElementById("lotRangeLbl").textContent = b.lotMin.toFixed(2) + " - " + b.lotMax.toFixed(2);
+        document.getElementById("rrRangeLbl").textContent = b.rrMin.toFixed(2) + " - " + b.rrMax.toFixed(2);
+        document.getElementById("inpLot").min = b.lotMin;
+        document.getElementById("inpLot").max = b.lotMax;
+        document.getElementById("inpRR").min = b.rrMin;
+        document.getElementById("inpRR").max = b.rrMax;
+
+        const ema = data.eas.ema50;
+        const vwap = data.eas.vwap;
+        const online = ema.connected || vwap.connected;
+        document.getElementById("connDot").className = "dot " + (online ? "ok" : "err");
+        document.getElementById("connText").textContent = online ? "MT5 Online" : "MT5 Waiting";
+
+        const ref = ema.status || vwap.status;
+        if (ref) document.getElementById("acctBal").textContent = "$" + Number(ref.accountBalance).toFixed(2);
+        const net = Number((ema.status?.realizedNetPL || 0) + (vwap.status?.realizedNetPL || 0));
+        const op = Number((ema.status?.openPositions || 0) + (vwap.status?.openPositions || 0));
+        const netEl = document.getElementById("totNet");
+        netEl.textContent = (net >= 0 ? "+" : "") + "$" + net.toFixed(2);
+        netEl.className = "val " + (net >= 0 ? "pos" : "neg");
+        document.getElementById("totOpen").textContent = String(op);
+
+        const eOn = !!ema.status?.enableTrading;
+        const vOn = !!vwap.status?.enableTrading;
+        document.getElementById("opSolo").classList.toggle("active", (eOn && !vOn) || (!eOn && vOn));
+        document.getElementById("opBoth").classList.toggle("active", eOn && vOn);
+        document.getElementById("opModeLabel").textContent = (eOn && vOn) ? "Combined (Both Active)" : (eOn ? "EMA50 Only" : (vOn ? "VWAP Only" : "All Paused"));
+
+        if (ema.status) {
+          document.getElementById("swEma").checked = eOn;
+          document.getElementById("emaSub").textContent = `${ema.status.activeProfileLabel} • Lot ${Number(ema.status.lotSize).toFixed(2)} • 1:${Number(ema.status.effectiveRR).toFixed(2)}`;
+          if (!loadedBotInputs.ema50 || !draftInputs.ema50.dirty) {
+            draftInputs.ema50.lot = Number(ema.status.lotSize);
+            draftInputs.ema50.rr = Number(ema.status.effectiveRR);
+            draftInputs.ema50.profile = ema.status.activeProfile;
+            loadedBotInputs.ema50 = true;
+            if (activeBot === "ema50") loadFocusedInputsToDom();
+          }
+        }
+        if (vwap.status) {
+          document.getElementById("swVwap").checked = vOn;
+          document.getElementById("vwapSub").textContent = `${vwap.status.activeProfileLabel} • Lot ${Number(vwap.status.lotSize).toFixed(2)} • 1:${Number(vwap.status.effectiveRR).toFixed(2)}`;
+          if (!loadedBotInputs.vwap || !draftInputs.vwap.dirty) {
+            draftInputs.vwap.lot = Number(vwap.status.lotSize);
+            draftInputs.vwap.rr = Number(vwap.status.effectiveRR);
+            draftInputs.vwap.profile = vwap.status.activeProfile;
+            loadedBotInputs.vwap = true;
+            if (activeBot === "vwap") loadFocusedInputsToDom();
+          }
+        }
+
+        renderFocusedDetails();
+
+        if (data.audit && data.audit.length > 0) {
+          document.getElementById("auditBody").innerHTML = data.audit.slice(0, 8).map(r => `<tr>
+            <td>${(r.TimestampUTC || "").slice(11, 19)}</td>
+            <td>${r.Client}</td><td>${r.EA.toUpperCase()}</td>
+            <td>${r.EnableTrading === "1" ? "ON" : "OFF"}</td>
+            <td>${r.Profile}</td>
+            <td>${r.LotSize}</td><td>${r.RR}</td>
+          </tr>`).join("");
+        }
+      } catch (e) {}
+    }
+
+    fetch("/api/state").then(r => {
+      if (r.ok) {
+        document.getElementById("loginView").classList.add("hidden");
+        document.getElementById("appView").classList.remove("hidden");
+        fetchState();
+        pollTimer = setInterval(fetchState, 2500);
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>

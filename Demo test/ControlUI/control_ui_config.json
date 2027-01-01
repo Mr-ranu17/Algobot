@@ -1,0 +1,11 @@
+﻿{
+    "host":  "0.0.0.0",
+    "port":  8500,
+    "pin":  "2026",
+    "mt5_files_dir":  "C:\\Users\\VICTUS\\AppData\\Roaming\\MetaQuotes\\Terminal\\D0E8209F77C8CF37AD8BF550E51FF075\\MQL5\\Files\\XAUUSD_Phase5\\Control",
+    "audit_log_csv":  "D:\\algobot\\Demo test\\control_audit.csv",
+    "lot_min":  0.01,
+    "lot_max":  0.1,
+    "rr_min":  0.25,
+    "rr_max":  5
+}

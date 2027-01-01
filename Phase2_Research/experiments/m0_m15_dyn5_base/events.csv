@@ -1,0 +1,303 @@
+Timestamp,EventType,OpportunityID,Details
+2026.11.18 00:00:00,INIT,0,Phase 2 EA initialized
+2026.11.18 15:45:00,GROUP_OPENED,1,BUY Trades=3 LotEach=0.01 Entry=3785.42 SL=3768.61 TP1=3835.85 Buffer=0.83 PlannedRisk=50.64
+2026.11.18 16:00:00,GROUP_REJECTED,2,Max concurrent groups (1) already open
+2026.11.18 16:34:05,TRADE_CLOSED,1,TradeID=1 Reason=SL ClosePrice=3768.61 NetPL=-16.88
+2026.11.18 16:34:05,TRADE_CLOSED,1,TradeID=2 Reason=SL ClosePrice=3768.61 NetPL=-16.88
+2026.11.18 16:34:05,TRADE_CLOSED,1,TradeID=3 Reason=SL ClosePrice=3768.61 NetPL=-16.88
+2026.11.18 16:34:05,GROUP_CLOSED,1,Result=LOSS NetPL=-50.64 ConsecLosses=1
+2026.11.19 02:45:00,GROUP_OPENED,3,BUY Trades=3 LotEach=0.01 Entry=3753.91 SL=3740.07 TP1=3795.43 Buffer=0.70 PlannedRisk=41.73
+2026.11.19 03:30:00,GROUP_REJECTED,4,Max concurrent groups (1) already open
+2026.11.19 03:31:39,TRADE_CLOSED,3,TradeID=4 Reason=SL ClosePrice=3740.07 NetPL=-13.91
+2026.11.19 03:31:39,TRADE_CLOSED,3,TradeID=5 Reason=SL ClosePrice=3740.07 NetPL=-13.91
+2026.11.19 03:31:39,TRADE_CLOSED,3,TradeID=6 Reason=SL ClosePrice=3740.07 NetPL=-13.91
+2026.11.19 03:31:39,GROUP_CLOSED,3,Result=LOSS NetPL=-41.73 ConsecLosses=2
+2026.11.19 03:45:00,GROUP_OPENED,5,BUY Trades=3 LotEach=0.01 Entry=3754.22 SL=3736.99 TP1=3805.91 Buffer=0.88 PlannedRisk=51.90
+2026.11.19 04:30:00,GROUP_REJECTED,6,Max concurrent groups (1) already open
+2026.11.19 04:43:27,TRADE_CLOSED,5,TradeID=7 Reason=SL ClosePrice=3736.99 NetPL=-17.30
+2026.11.19 04:43:27,TRADE_CLOSED,5,TradeID=8 Reason=SL ClosePrice=3736.99 NetPL=-17.30
+2026.11.19 04:43:27,TRADE_CLOSED,5,TradeID=9 Reason=SL ClosePrice=3736.99 NetPL=-17.30
+2026.11.19 04:43:27,GROUP_CLOSED,5,Result=LOSS NetPL=-51.90 ConsecLosses=3
+2026.11.19 08:00:00,GROUP_OPENED,7,BUY Trades=3 LotEach=0.01 Entry=3740.59 SL=3732.70 TP1=3764.26 Buffer=0.49 PlannedRisk=23.88
+2026.11.19 08:09:56,TRADE_CLOSED,7,TradeID=10 Reason=SL ClosePrice=3732.70 NetPL=-7.96
+2026.11.19 08:09:56,TRADE_CLOSED,7,TradeID=11 Reason=SL ClosePrice=3732.70 NetPL=-7.96
+2026.11.19 08:09:56,TRADE_CLOSED,7,TradeID=12 Reason=SL ClosePrice=3732.70 NetPL=-7.96
+2026.11.19 08:09:56,GROUP_CLOSED,7,Result=LOSS NetPL=-23.88 ConsecLosses=4
+2026.11.19 08:15:00,GROUP_OPENED,8,SELL Trades=3 LotEach=0.01 Entry=3739.31 SL=3742.71 TP1=3729.11 Buffer=0.49 PlannedRisk=10.41
+2026.11.19 08:53:28,TRADE_CLOSED,8,TradeID=13 Reason=TP ClosePrice=3729.11 NetPL=10.13
+2026.11.19 08:53:28,TRADE_CLOSED,8,TradeID=14 Reason=TP ClosePrice=3729.11 NetPL=10.13
+2026.11.19 08:53:28,TRADE_CLOSED,8,TradeID=15 Reason=TP ClosePrice=3729.11 NetPL=10.13
+2026.11.19 08:53:28,GROUP_CLOSED,8,Result=WIN NetPL=30.39 ConsecLosses=0
+2026.11.19 10:15:00,GROUP_OPENED,9,BUY Trades=3 LotEach=0.01 Entry=3740.52 SL=3732.46 TP1=3764.70 Buffer=0.48 PlannedRisk=24.39
+2026.11.19 10:29:15,TRADE_CLOSED,9,TradeID=16 Reason=SL ClosePrice=3732.46 NetPL=-8.13
+2026.11.19 10:29:15,TRADE_CLOSED,9,TradeID=17 Reason=SL ClosePrice=3732.46 NetPL=-8.13
+2026.11.19 10:29:15,TRADE_CLOSED,9,TradeID=18 Reason=SL ClosePrice=3732.46 NetPL=-8.13
+2026.11.19 10:29:15,GROUP_CLOSED,9,Result=LOSS NetPL=-24.39 ConsecLosses=1
+2026.11.19 10:30:00,GROUP_OPENED,10,SELL Trades=3 LotEach=0.01 Entry=3735.17 SL=3742.99 TP1=3711.71 Buffer=0.50 PlannedRisk=23.67
+2026.11.19 14:42:30,TRADE_CLOSED,10,TradeID=19 Reason=TP ClosePrice=3711.71 NetPL=23.39
+2026.11.19 14:42:30,TRADE_CLOSED,10,TradeID=20 Reason=TP ClosePrice=3711.71 NetPL=23.39
+2026.11.19 14:42:30,TRADE_CLOSED,10,TradeID=21 Reason=TP ClosePrice=3711.71 NetPL=23.39
+2026.11.19 14:42:30,GROUP_CLOSED,10,Result=WIN NetPL=70.17 ConsecLosses=0
+2026.11.20 10:30:00,GROUP_OPENED,11,BUY Trades=3 LotEach=0.01 Entry=3589.66 SL=3570.48 TP1=3647.20 Buffer=0.91 PlannedRisk=57.75
+2026.11.20 10:45:00,GROUP_REJECTED,12,Max concurrent groups (1) already open
+2026.11.20 11:28:43,TRADE_CLOSED,11,TradeID=22 Reason=SL ClosePrice=3570.48 NetPL=-19.25
+2026.11.20 11:28:43,TRADE_CLOSED,11,TradeID=23 Reason=SL ClosePrice=3570.48 NetPL=-19.25
+2026.11.20 11:28:43,TRADE_CLOSED,11,TradeID=24 Reason=SL ClosePrice=3570.48 NetPL=-19.25
+2026.11.20 11:28:43,GROUP_CLOSED,11,Result=LOSS NetPL=-57.75 ConsecLosses=1
+2026.11.20 12:45:00,GROUP_OPENED,13,BUY Trades=3 LotEach=0.01 Entry=3595.29 SL=3580.10 TP1=3640.86 Buffer=0.72 PlannedRisk=45.78
+2026.11.20 13:45:00,GROUP_REJECTED,14,Max concurrent groups (1) already open
+2026.11.20 13:53:41,TRADE_CLOSED,13,TradeID=25 Reason=SL ClosePrice=3580.10 NetPL=-15.26
+2026.11.20 13:53:41,TRADE_CLOSED,13,TradeID=26 Reason=SL ClosePrice=3580.10 NetPL=-15.26
+2026.11.20 13:53:41,TRADE_CLOSED,13,TradeID=27 Reason=SL ClosePrice=3580.10 NetPL=-15.26
+2026.11.20 13:53:41,GROUP_CLOSED,13,Result=LOSS NetPL=-45.78 ConsecLosses=2
+2026.11.23 01:15:00,GROUP_OPENED,15,BUY Trades=3 LotEach=0.01 Entry=3576.25 SL=3543.04 TP1=3675.88 Buffer=1.84 PlannedRisk=99.84
+2026.11.23 16:22:29,TRADE_CLOSED,15,TradeID=28 Reason=TP ClosePrice=3675.88 NetPL=99.56
+2026.11.23 16:22:29,TRADE_CLOSED,15,TradeID=29 Reason=TP ClosePrice=3675.88 NetPL=99.56
+2026.11.23 16:22:29,TRADE_CLOSED,15,TradeID=30 Reason=TP ClosePrice=3675.88 NetPL=99.56
+2026.11.23 16:22:29,GROUP_CLOSED,15,Result=WIN NetPL=298.68 ConsecLosses=0
+2026.11.23 22:45:00,GROUP_OPENED,16,SELL Trades=3 LotEach=0.01 Entry=3639.65 SL=3646.98 TP1=3617.66 Buffer=0.41 PlannedRisk=22.20
+2026.11.24 01:00:00,TRADE_CLOSED,16,TradeID=31 Reason=TP ClosePrice=3617.66 NetPL=21.92
+2026.11.24 01:00:00,TRADE_CLOSED,16,TradeID=32 Reason=TP ClosePrice=3617.66 NetPL=21.92
+2026.11.24 01:00:00,TRADE_CLOSED,16,TradeID=33 Reason=TP ClosePrice=3617.66 NetPL=21.92
+2026.11.24 01:00:00,GROUP_CLOSED,16,Result=WIN NetPL=65.76 ConsecLosses=0
+2026.11.24 02:30:00,GROUP_OPENED,17,BUY Trades=3 LotEach=0.01 Entry=3645.64 SL=3632.02 TP1=3686.50 Buffer=0.77 PlannedRisk=41.07
+2026.11.24 05:00:00,GROUP_REJECTED,18,Max concurrent groups (1) already open
+2026.11.24 05:10:39,TRADE_CLOSED,17,TradeID=34 Reason=SL ClosePrice=3632.02 NetPL=-13.69
+2026.11.24 05:10:39,TRADE_CLOSED,17,TradeID=35 Reason=SL ClosePrice=3632.02 NetPL=-13.69
+2026.11.24 05:10:39,TRADE_CLOSED,17,TradeID=36 Reason=SL ClosePrice=3632.02 NetPL=-13.69
+2026.11.24 05:10:39,GROUP_CLOSED,17,Result=LOSS NetPL=-41.07 ConsecLosses=1
+2026.11.24 13:45:00,GROUP_OPENED,19,BUY Trades=3 LotEach=0.01 Entry=3634.54 SL=3626.10 TP1=3659.86 Buffer=0.43 PlannedRisk=25.53
+2026.11.24 14:05:39,TRADE_CLOSED,19,TradeID=37 Reason=SL ClosePrice=3626.10 NetPL=-8.51
+2026.11.24 14:05:39,TRADE_CLOSED,19,TradeID=38 Reason=SL ClosePrice=3626.10 NetPL=-8.51
+2026.11.24 14:05:39,TRADE_CLOSED,19,TradeID=39 Reason=SL ClosePrice=3626.10 NetPL=-8.51
+2026.11.24 14:05:39,GROUP_CLOSED,19,Result=LOSS NetPL=-25.53 ConsecLosses=2
+2026.11.24 14:15:00,GROUP_OPENED,20,SELL Trades=3 LotEach=0.01 Entry=3622.82 SL=3636.21 TP1=3582.65 Buffer=0.68 PlannedRisk=40.38
+2026.11.24 14:37:38,TRADE_CLOSED,20,TradeID=40 Reason=SL ClosePrice=3636.21 NetPL=-13.46
+2026.11.24 14:37:38,TRADE_CLOSED,20,TradeID=41 Reason=SL ClosePrice=3636.21 NetPL=-13.46
+2026.11.24 14:37:38,TRADE_CLOSED,20,TradeID=42 Reason=SL ClosePrice=3636.21 NetPL=-13.46
+2026.11.24 14:37:38,GROUP_CLOSED,20,Result=LOSS NetPL=-40.38 ConsecLosses=3
+2026.11.24 14:45:00,GROUP_OPENED,21,BUY Trades=3 LotEach=0.01 Entry=3643.78 SL=3624.92 TP1=3700.36 Buffer=0.90 PlannedRisk=56.79
+2026.11.24 15:27:41,TRADE_CLOSED,21,TradeID=43 Reason=SL ClosePrice=3624.92 NetPL=-18.93
+2026.11.24 15:27:41,TRADE_CLOSED,21,TradeID=44 Reason=SL ClosePrice=3624.92 NetPL=-18.93
+2026.11.24 15:27:41,TRADE_CLOSED,21,TradeID=45 Reason=SL ClosePrice=3624.92 NetPL=-18.93
+2026.11.24 15:27:41,GROUP_CLOSED,21,Result=LOSS NetPL=-56.79 ConsecLosses=4
+2026.11.24 15:30:00,GROUP_OPENED,22,SELL Trades=3 LotEach=0.01 Entry=3626.71 SL=3633.08 TP1=3607.60 Buffer=0.40 PlannedRisk=19.32
+2026.11.24 17:07:38,TRADE_CLOSED,22,TradeID=46 Reason=TP ClosePrice=3607.60 NetPL=19.04
+2026.11.24 17:07:38,TRADE_CLOSED,22,TradeID=47 Reason=TP ClosePrice=3607.60 NetPL=19.04
+2026.11.24 17:07:38,TRADE_CLOSED,22,TradeID=48 Reason=TP ClosePrice=3607.60 NetPL=19.04
+2026.11.24 17:07:38,GROUP_CLOSED,22,Result=WIN NetPL=57.12 ConsecLosses=0
+2026.11.25 19:45:00,GROUP_OPENED,23,BUY Trades=3 LotEach=0.01 Entry=3507.64 SL=3495.20 TP1=3544.96 Buffer=1.06 PlannedRisk=37.53
+2026.11.25 20:45:41,TRADE_CLOSED,23,TradeID=49 Reason=TP ClosePrice=3544.96 NetPL=37.25
+2026.11.25 20:45:41,TRADE_CLOSED,23,TradeID=50 Reason=TP ClosePrice=3544.96 NetPL=37.25
+2026.11.25 20:45:41,TRADE_CLOSED,23,TradeID=51 Reason=TP ClosePrice=3544.96 NetPL=37.25
+2026.11.25 20:45:41,GROUP_CLOSED,23,Result=WIN NetPL=111.75 ConsecLosses=0
+2026.11.26 10:15:00,GROUP_OPENED,24,SELL Trades=3 LotEach=0.01 Entry=3564.76 SL=3570.50 TP1=3547.54 Buffer=0.33 PlannedRisk=17.43
+2026.11.26 10:30:00,GROUP_REJECTED,25,Max concurrent groups (1) already open
+2026.11.26 10:38:15,TRADE_CLOSED,24,TradeID=52 Reason=SL ClosePrice=3570.50 NetPL=-5.81
+2026.11.26 10:38:15,TRADE_CLOSED,24,TradeID=53 Reason=SL ClosePrice=3570.50 NetPL=-5.81
+2026.11.26 10:38:15,TRADE_CLOSED,24,TradeID=54 Reason=SL ClosePrice=3570.50 NetPL=-5.81
+2026.11.26 10:38:15,GROUP_CLOSED,24,Result=LOSS NetPL=-17.43 ConsecLosses=1
+2026.11.26 12:15:00,GROUP_OPENED,26,SELL Trades=3 LotEach=0.01 Entry=3566.23 SL=3575.35 TP1=3538.87 Buffer=0.49 PlannedRisk=27.57
+2026.11.26 13:15:00,GROUP_REJECTED,27,Max concurrent groups (1) already open
+2026.11.26 13:45:00,GROUP_REJECTED,28,Max concurrent groups (1) already open
+2026.11.26 14:00:00,GROUP_REJECTED,29,Max concurrent groups (1) already open
+2026.11.26 15:02:14,TRADE_CLOSED,26,TradeID=55 Reason=SL ClosePrice=3575.35 NetPL=-9.19
+2026.11.26 15:02:14,TRADE_CLOSED,26,TradeID=56 Reason=SL ClosePrice=3575.35 NetPL=-9.19
+2026.11.26 15:02:14,TRADE_CLOSED,26,TradeID=57 Reason=SL ClosePrice=3575.35 NetPL=-9.19
+2026.11.26 15:02:14,GROUP_CLOSED,26,Result=LOSS NetPL=-27.57 ConsecLosses=2
+2026.11.26 15:15:00,GROUP_OPENED,30,SELL Trades=3 LotEach=0.01 Entry=3564.63 SL=3576.01 TP1=3530.49 Buffer=0.63 PlannedRisk=34.35
+2026.11.26 15:30:00,GROUP_REJECTED,31,Max concurrent groups (1) already open
+2026.11.26 16:06:02,TRADE_CLOSED,30,TradeID=58 Reason=SL ClosePrice=3576.01 NetPL=-11.45
+2026.11.26 16:06:02,TRADE_CLOSED,30,TradeID=59 Reason=SL ClosePrice=3576.01 NetPL=-11.45
+2026.11.26 16:06:02,TRADE_CLOSED,30,TradeID=60 Reason=SL ClosePrice=3576.01 NetPL=-11.45
+2026.11.26 16:06:02,GROUP_CLOSED,30,Result=LOSS NetPL=-34.35 ConsecLosses=3
+2026.11.26 19:30:00,GROUP_OPENED,32,SELL Trades=3 LotEach=0.01 Entry=3568.53 SL=3571.02 TP1=3561.06 Buffer=0.13 PlannedRisk=7.68
+2026.11.27 02:00:38,TRADE_CLOSED,32,TradeID=61 Reason=SL ClosePrice=3571.02 NetPL=-2.56
+2026.11.27 02:00:38,TRADE_CLOSED,32,TradeID=62 Reason=SL ClosePrice=3571.02 NetPL=-2.56
+2026.11.27 02:00:38,TRADE_CLOSED,32,TradeID=63 Reason=SL ClosePrice=3571.02 NetPL=-2.56
+2026.11.27 02:00:38,GROUP_CLOSED,32,Result=LOSS NetPL=-7.68 ConsecLosses=4
+2026.11.27 03:15:00,GROUP_OPENED,33,BUY Trades=3 LotEach=0.01 Entry=3570.06 SL=3556.94 TP1=3609.42 Buffer=0.81 PlannedRisk=39.57
+2026.11.27 04:05:38,TRADE_CLOSED,33,TradeID=64 Reason=TP ClosePrice=3609.42 NetPL=39.29
+2026.11.27 04:05:38,TRADE_CLOSED,33,TradeID=65 Reason=TP ClosePrice=3609.42 NetPL=39.29
+2026.11.27 04:05:38,TRADE_CLOSED,33,TradeID=66 Reason=TP ClosePrice=3609.42 NetPL=39.29
+2026.11.27 04:05:38,GROUP_CLOSED,33,Result=WIN NetPL=117.87 ConsecLosses=0
+2026.11.27 15:45:00,GROUP_OPENED,34,SELL Trades=3 LotEach=0.01 Entry=3642.39 SL=3650.15 TP1=3619.11 Buffer=0.42 PlannedRisk=23.49
+2026.11.27 15:46:58,TRADE_CLOSED,34,TradeID=67 Reason=SL ClosePrice=3650.15 NetPL=-7.83
+2026.11.27 15:46:58,TRADE_CLOSED,34,TradeID=68 Reason=SL ClosePrice=3650.15 NetPL=-7.83
+2026.11.27 15:46:58,TRADE_CLOSED,34,TradeID=69 Reason=SL ClosePrice=3650.15 NetPL=-7.83
+2026.11.27 15:46:58,GROUP_CLOSED,34,Result=LOSS NetPL=-23.49 ConsecLosses=1
+2026.11.27 20:00:00,GROUP_OPENED,35,BUY Trades=3 LotEach=0.01 Entry=3648.21 SL=3627.73 TP1=3709.65 Buffer=1.03 PlannedRisk=61.65
+2026.11.30 07:30:00,GROUP_REJECTED,36,Max concurrent groups (1) already open
+2026.11.30 08:00:00,GROUP_REJECTED,37,Max concurrent groups (1) already open
+2026.11.30 08:30:00,GROUP_REJECTED,38,Max concurrent groups (1) already open
+2026.11.30 09:15:00,GROUP_REJECTED,39,Max concurrent groups (1) already open
+2026.11.30 09:45:00,GROUP_REJECTED,40,Max concurrent groups (1) already open
+2026.11.30 13:00:00,GROUP_REJECTED,41,Max concurrent groups (1) already open
+2026.11.30 13:45:00,GROUP_REJECTED,42,Max concurrent groups (1) already open
+2026.11.30 15:34:24,TRADE_CLOSED,35,TradeID=70 Reason=SL ClosePrice=3627.73 NetPL=-20.55
+2026.11.30 15:34:24,TRADE_CLOSED,35,TradeID=71 Reason=SL ClosePrice=3627.73 NetPL=-20.55
+2026.11.30 15:34:24,TRADE_CLOSED,35,TradeID=72 Reason=SL ClosePrice=3627.73 NetPL=-20.55
+2026.11.30 15:34:24,GROUP_CLOSED,35,Result=LOSS NetPL=-61.65 ConsecLosses=2
+2026.11.30 17:00:00,GROUP_OPENED,43,BUY Trades=3 LotEach=0.01 Entry=3654.12 SL=3616.62 TP1=3766.62 Buffer=1.95 PlannedRisk=112.71
+2026.11.30 17:15:00,GROUP_REJECTED,44,Max concurrent groups (1) already open
+2026.12.01 02:05:16,TRADE_CLOSED,43,TradeID=73 Reason=SL ClosePrice=3616.62 NetPL=-37.57
+2026.12.01 02:05:16,TRADE_CLOSED,43,TradeID=74 Reason=SL ClosePrice=3616.62 NetPL=-37.57
+2026.12.01 02:05:16,TRADE_CLOSED,43,TradeID=75 Reason=SL ClosePrice=3616.62 NetPL=-37.57
+2026.12.01 02:05:16,GROUP_CLOSED,43,Result=LOSS NetPL=-112.71 ConsecLosses=3
+2026.12.01 05:45:00,GROUP_OPENED,45,BUY Trades=3 LotEach=0.01 Entry=3630.58 SL=3614.03 TP1=3680.23 Buffer=0.78 PlannedRisk=49.86
+2026.12.01 15:45:00,GROUP_REJECTED,46,Max concurrent groups (1) already open
+2026.12.01 17:00:00,GROUP_REJECTED,47,Max concurrent groups (1) already open
+2026.12.01 17:15:00,GROUP_REJECTED,48,Max concurrent groups (1) already open
+2026.12.01 17:16:40,TRADE_CLOSED,45,TradeID=76 Reason=SL ClosePrice=3614.03 NetPL=-16.62
+2026.12.01 17:16:40,TRADE_CLOSED,45,TradeID=77 Reason=SL ClosePrice=3614.03 NetPL=-16.62
+2026.12.01 17:16:40,TRADE_CLOSED,45,TradeID=78 Reason=SL ClosePrice=3614.03 NetPL=-16.62
+2026.12.01 17:16:40,GROUP_CLOSED,45,Result=LOSS NetPL=-49.86 ConsecLosses=4
+2026.12.02 06:45:00,GROUP_OPENED,49,BUY Trades=3 LotEach=0.01 Entry=3605.81 SL=3597.16 TP1=3631.76 Buffer=0.44 PlannedRisk=26.16
+2026.12.02 07:00:00,GROUP_REJECTED,50,Max concurrent groups (1) already open
+2026.12.02 07:15:00,GROUP_REJECTED,51,Max concurrent groups (1) already open
+2026.12.02 07:45:00,GROUP_REJECTED,52,Max concurrent groups (1) already open
+2026.12.02 07:51:37,TRADE_CLOSED,49,TradeID=79 Reason=SL ClosePrice=3597.16 NetPL=-8.72
+2026.12.02 07:51:37,TRADE_CLOSED,49,TradeID=80 Reason=SL ClosePrice=3597.16 NetPL=-8.72
+2026.12.02 07:51:37,TRADE_CLOSED,49,TradeID=81 Reason=SL ClosePrice=3597.16 NetPL=-8.72
+2026.12.02 07:51:37,GROUP_CLOSED,49,Result=LOSS NetPL=-26.16 ConsecLosses=5
+2026.12.02 08:00:00,GROUP_OPENED,53,BUY Trades=3 LotEach=0.01 Entry=3603.44 SL=3592.78 TP1=3635.42 Buffer=0.53 PlannedRisk=32.19
+2026.12.02 08:15:00,GROUP_REJECTED,54,Max concurrent groups (1) already open
+2026.12.02 08:30:00,GROUP_REJECTED,55,Max concurrent groups (1) already open
+2026.12.02 13:32:29,TRADE_CLOSED,53,TradeID=82 Reason=TP ClosePrice=3635.42 NetPL=31.91
+2026.12.02 13:32:29,TRADE_CLOSED,53,TradeID=83 Reason=TP ClosePrice=3635.42 NetPL=31.91
+2026.12.02 13:32:29,TRADE_CLOSED,53,TradeID=84 Reason=TP ClosePrice=3635.42 NetPL=31.91
+2026.12.02 13:32:29,GROUP_CLOSED,53,Result=WIN NetPL=95.73 ConsecLosses=0
+2026.12.03 02:00:00,GROUP_OPENED,56,SELL Trades=3 LotEach=0.01 Entry=3642.06 SL=3653.35 TP1=3608.19 Buffer=0.56 PlannedRisk=34.08
+2026.12.03 02:30:00,GROUP_REJECTED,57,Max concurrent groups (1) already open
+2026.12.03 02:45:00,GROUP_REJECTED,58,Max concurrent groups (1) already open
+2026.12.03 03:07:01,TRADE_CLOSED,56,TradeID=85 Reason=SL ClosePrice=3653.35 NetPL=-11.36
+2026.12.03 03:07:01,TRADE_CLOSED,56,TradeID=86 Reason=SL ClosePrice=3653.35 NetPL=-11.36
+2026.12.03 03:07:01,TRADE_CLOSED,56,TradeID=87 Reason=SL ClosePrice=3653.35 NetPL=-11.36
+2026.12.03 03:07:01,GROUP_CLOSED,56,Result=LOSS NetPL=-34.08 ConsecLosses=1
+2026.12.03 03:45:00,GROUP_OPENED,59,BUY Trades=3 LotEach=0.01 Entry=3652.16 SL=3639.70 TP1=3689.54 Buffer=0.65 PlannedRisk=37.59
+2026.12.03 07:00:00,GROUP_REJECTED,60,Max concurrent groups (1) already open
+2026.12.03 08:30:00,GROUP_REJECTED,61,Max concurrent groups (1) already open
+2026.12.03 08:46:39,TRADE_CLOSED,59,TradeID=88 Reason=TP ClosePrice=3689.54 NetPL=37.31
+2026.12.03 08:46:39,TRADE_CLOSED,59,TradeID=89 Reason=TP ClosePrice=3689.54 NetPL=37.31
+2026.12.03 08:46:39,TRADE_CLOSED,59,TradeID=90 Reason=TP ClosePrice=3689.54 NetPL=37.31
+2026.12.03 08:46:39,GROUP_CLOSED,59,Result=WIN NetPL=111.93 ConsecLosses=0
+2026.12.03 10:30:00,GROUP_OPENED,62,SELL Trades=3 LotEach=0.01 Entry=3656.79 SL=3659.82 TP1=3647.70 Buffer=0.29 PlannedRisk=9.30
+2026.12.03 11:15:00,GROUP_REJECTED,63,Max concurrent groups (1) already open
+2026.12.03 11:15:53,TRADE_CLOSED,62,TradeID=91 Reason=SL ClosePrice=3659.82 NetPL=-3.10
+2026.12.03 11:15:53,TRADE_CLOSED,62,TradeID=92 Reason=SL ClosePrice=3659.82 NetPL=-3.10
+2026.12.03 11:15:53,TRADE_CLOSED,62,TradeID=93 Reason=SL ClosePrice=3659.82 NetPL=-3.10
+2026.12.03 11:15:53,GROUP_CLOSED,62,Result=LOSS NetPL=-9.30 ConsecLosses=1
+2026.12.04 01:15:00,GROUP_OPENED,64,SELL Trades=3 LotEach=0.01 Entry=3730.06 SL=3737.69 TP1=3707.17 Buffer=0.62 PlannedRisk=23.10
+2026.12.04 02:06:30,TRADE_CLOSED,64,TradeID=94 Reason=SL ClosePrice=3737.69 NetPL=-7.70
+2026.12.04 02:06:30,TRADE_CLOSED,64,TradeID=95 Reason=SL ClosePrice=3737.69 NetPL=-7.70
+2026.12.04 02:06:30,TRADE_CLOSED,64,TradeID=96 Reason=SL ClosePrice=3737.69 NetPL=-7.70
+2026.12.04 02:06:30,GROUP_CLOSED,64,Result=LOSS NetPL=-23.10 ConsecLosses=2
+2026.12.04 02:15:00,GROUP_OPENED,65,BUY Trades=3 LotEach=0.01 Entry=3738.07 SL=3727.45 TP1=3769.93 Buffer=0.57 PlannedRisk=32.07
+2026.12.04 03:45:00,GROUP_REJECTED,66,Max concurrent groups (1) already open
+2026.12.04 03:47:15,TRADE_CLOSED,65,TradeID=97 Reason=SL ClosePrice=3727.45 NetPL=-10.69
+2026.12.04 03:47:15,TRADE_CLOSED,65,TradeID=98 Reason=SL ClosePrice=3727.45 NetPL=-10.69
+2026.12.04 03:47:15,TRADE_CLOSED,65,TradeID=99 Reason=SL ClosePrice=3727.45 NetPL=-10.69
+2026.12.04 03:47:15,GROUP_CLOSED,65,Result=LOSS NetPL=-32.07 ConsecLosses=3
+2026.12.04 15:45:00,GROUP_OPENED,67,BUY Trades=3 LotEach=0.01 Entry=3710.51 SL=3634.67 TP1=3938.03 Buffer=3.76 PlannedRisk=227.73
+2026.12.07 07:45:00,GROUP_REJECTED,68,Max concurrent groups (1) already open
+2026.12.07 08:15:00,GROUP_REJECTED,69,Max concurrent groups (1) already open
+2026.12.07 12:45:00,GROUP_REJECTED,70,Max concurrent groups (1) already open
+2026.12.07 13:00:00,GROUP_REJECTED,71,Max concurrent groups (1) already open
+2026.12.07 13:15:00,GROUP_REJECTED,72,Max concurrent groups (1) already open
+2026.12.07 13:30:00,GROUP_REJECTED,73,Max concurrent groups (1) already open
+2026.12.07 14:00:00,GROUP_REJECTED,74,Max concurrent groups (1) already open
+2026.12.07 16:45:00,GROUP_REJECTED,75,Max concurrent groups (1) already open
+2026.12.07 17:45:00,GROUP_REJECTED,76,Max concurrent groups (1) already open
+2026.12.07 20:45:00,GROUP_REJECTED,77,Max concurrent groups (1) already open
+2026.12.07 21:00:00,GROUP_REJECTED,78,Max concurrent groups (1) already open
+2026.12.07 21:30:00,GROUP_REJECTED,79,Max concurrent groups (1) already open
+2026.12.08 02:45:00,GROUP_REJECTED,80,Max concurrent groups (1) already open
+2026.12.08 03:15:00,GROUP_REJECTED,81,Max concurrent groups (1) already open
+2026.12.08 06:30:00,GROUP_REJECTED,82,Max concurrent groups (1) already open
+2026.12.08 07:00:00,GROUP_REJECTED,83,Max concurrent groups (1) already open
+2026.12.08 07:30:00,GROUP_REJECTED,84,Max concurrent groups (1) already open
+2026.12.08 07:45:00,GROUP_REJECTED,85,Max concurrent groups (1) already open
+2026.12.08 09:45:00,GROUP_REJECTED,86,Max concurrent groups (1) already open
+2026.12.08 10:00:00,GROUP_REJECTED,87,Max concurrent groups (1) already open
+2026.12.08 11:00:00,GROUP_REJECTED,88,Max concurrent groups (1) already open
+2026.12.08 11:30:00,GROUP_REJECTED,89,Max concurrent groups (1) already open
+2026.12.08 14:15:00,GROUP_REJECTED,90,Max concurrent groups (1) already open
+2026.12.08 16:30:00,GROUP_REJECTED,91,Max concurrent groups (1) already open
+2026.12.08 17:30:00,GROUP_REJECTED,92,Max concurrent groups (1) already open
+2026.12.08 17:45:00,GROUP_REJECTED,93,Max concurrent groups (1) already open
+2026.12.08 18:00:00,GROUP_REJECTED,94,Max concurrent groups (1) already open
+2026.12.08 18:30:00,GROUP_REJECTED,95,Max concurrent groups (1) already open
+2026.12.08 18:45:00,GROUP_REJECTED,96,Max concurrent groups (1) already open
+2026.12.08 19:30:00,GROUP_REJECTED,97,Max concurrent groups (1) already open
+2026.12.08 19:45:00,GROUP_REJECTED,98,Max concurrent groups (1) already open
+2026.12.09 05:15:00,GROUP_REJECTED,99,Max concurrent groups (1) already open
+2026.12.09 05:30:00,GROUP_REJECTED,100,Max concurrent groups (1) already open
+2026.12.09 05:45:00,GROUP_REJECTED,101,Max concurrent groups (1) already open
+2026.12.09 07:30:00,GROUP_REJECTED,102,Max concurrent groups (1) already open
+2026.12.09 09:45:00,GROUP_REJECTED,103,Max concurrent groups (1) already open
+2026.12.09 10:15:00,GROUP_REJECTED,104,Max concurrent groups (1) already open
+2026.12.09 10:45:00,GROUP_REJECTED,105,Max concurrent groups (1) already open
+2026.12.09 14:30:00,GROUP_REJECTED,106,Max concurrent groups (1) already open
+2026.12.09 14:45:00,GROUP_REJECTED,107,Max concurrent groups (1) already open
+2026.12.09 20:15:00,GROUP_REJECTED,108,Max concurrent groups (1) already open
+2026.12.09 21:00:00,GROUP_REJECTED,109,Max concurrent groups (1) already open
+2026.12.09 21:15:00,GROUP_REJECTED,110,Max concurrent groups (1) already open
+2026.12.09 22:00:00,GROUP_REJECTED,111,Max concurrent groups (1) already open
+2026.12.09 22:30:00,GROUP_REJECTED,112,Max concurrent groups (1) already open
+2026.12.09 22:45:00,GROUP_REJECTED,113,Max concurrent groups (1) already open
+2026.12.10 03:15:00,GROUP_REJECTED,114,Max concurrent groups (1) already open
+2026.12.10 05:30:00,GROUP_REJECTED,115,Max concurrent groups (1) already open
+2026.12.10 05:45:00,GROUP_REJECTED,116,Max concurrent groups (1) already open
+2026.12.10 06:45:00,GROUP_REJECTED,117,Max concurrent groups (1) already open
+2026.12.10 07:45:00,GROUP_REJECTED,118,Max concurrent groups (1) already open
+2026.12.10 13:00:00,GROUP_REJECTED,119,Max concurrent groups (1) already open
+2026.12.10 14:15:00,GROUP_REJECTED,120,Max concurrent groups (1) already open
+2026.12.10 14:30:00,GROUP_REJECTED,121,Max concurrent groups (1) already open
+2026.12.10 15:00:00,GROUP_REJECTED,122,Max concurrent groups (1) already open
+2026.12.10 15:15:00,GROUP_REJECTED,123,Max concurrent groups (1) already open
+2026.12.10 16:15:00,GROUP_REJECTED,124,Max concurrent groups (1) already open
+2026.12.10 16:30:00,GROUP_REJECTED,125,Max concurrent groups (1) already open
+2026.12.10 16:45:00,GROUP_REJECTED,126,Max concurrent groups (1) already open
+2026.12.11 09:45:00,GROUP_REJECTED,127,Max concurrent groups (1) already open
+2026.12.11 17:00:00,GROUP_REJECTED,128,Max concurrent groups (1) already open
+2026.12.11 18:30:00,GROUP_REJECTED,129,Max concurrent groups (1) already open
+2026.12.14 04:00:00,GROUP_REJECTED,130,Max concurrent groups (1) already open
+2026.12.14 09:15:00,GROUP_REJECTED,131,Max concurrent groups (1) already open
+2026.12.14 09:30:00,GROUP_REJECTED,132,Max concurrent groups (1) already open
+2026.12.14 14:30:00,GROUP_REJECTED,133,Max concurrent groups (1) already open
+2026.12.14 15:15:00,GROUP_REJECTED,134,Max concurrent groups (1) already open
+2026.12.14 15:30:00,GROUP_REJECTED,135,Max concurrent groups (1) already open
+2026.12.14 16:30:00,GROUP_REJECTED,136,Max concurrent groups (1) already open
+2026.12.15 02:30:00,GROUP_REJECTED,137,Max concurrent groups (1) already open
+2026.12.15 03:15:00,GROUP_REJECTED,138,Max concurrent groups (1) already open
+2026.12.15 04:30:00,GROUP_REJECTED,139,Max concurrent groups (1) already open
+2026.12.15 13:30:00,GROUP_REJECTED,140,Max concurrent groups (1) already open
+2026.12.15 13:45:00,GROUP_REJECTED,141,Max concurrent groups (1) already open
+2026.12.15 15:45:00,GROUP_REJECTED,142,Max concurrent groups (1) already open
+2026.12.15 17:00:00,GROUP_REJECTED,143,Max concurrent groups (1) already open
+2026.12.15 17:30:00,GROUP_REJECTED,144,Max concurrent groups (1) already open
+2026.12.15 18:00:00,GROUP_REJECTED,145,Max concurrent groups (1) already open
+2026.12.16 01:00:00,GROUP_REJECTED,146,Max concurrent groups (1) already open
+2026.12.16 02:45:00,GROUP_REJECTED,147,Max concurrent groups (1) already open
+2026.12.16 03:00:00,GROUP_REJECTED,148,Max concurrent groups (1) already open
+2026.12.16 15:30:14,TRADE_CLOSED,67,TradeID=100 Reason=SL ClosePrice=3634.67 NetPL=-75.91
+2026.12.16 15:30:14,TRADE_CLOSED,67,TradeID=101 Reason=SL ClosePrice=3634.67 NetPL=-75.91
+2026.12.16 15:30:14,TRADE_CLOSED,67,TradeID=102 Reason=SL ClosePrice=3634.67 NetPL=-75.91
+2026.12.16 15:30:14,GROUP_CLOSED,67,Result=LOSS NetPL=-227.73 ConsecLosses=4
+2026.12.16 22:00:00,GROUP_OPENED,149,BUY Trades=3 LotEach=0.01 Entry=3647.15 SL=3638.39 TP1=3673.43 Buffer=0.42 PlannedRisk=26.49
+2026.12.16 22:15:00,GROUP_REJECTED,150,Max concurrent groups (1) already open
+2026.12.16 22:30:00,GROUP_REJECTED,151,Max concurrent groups (1) already open
+2026.12.17 01:21:27,TRADE_CLOSED,149,TradeID=103 Reason=TP ClosePrice=3673.43 NetPL=26.21
+2026.12.17 01:21:27,TRADE_CLOSED,149,TradeID=104 Reason=TP ClosePrice=3673.43 NetPL=26.21
+2026.12.17 01:21:27,TRADE_CLOSED,149,TradeID=105 Reason=TP ClosePrice=3673.43 NetPL=26.21
+2026.12.17 01:21:27,GROUP_CLOSED,149,Result=WIN NetPL=78.63 ConsecLosses=0
+2026.12.17 16:15:00,GROUP_OPENED,152,SELL Trades=3 LotEach=0.01 Entry=3669.54 SL=3677.26 TP1=3646.38 Buffer=0.73 PlannedRisk=23.37
+2026.12.17 17:18:16,TRADE_CLOSED,152,TradeID=106 Reason=SL ClosePrice=3677.26 NetPL=-7.79
+2026.12.17 17:18:16,TRADE_CLOSED,152,TradeID=107 Reason=SL ClosePrice=3677.26 NetPL=-7.79
+2026.12.17 17:18:16,TRADE_CLOSED,152,TradeID=108 Reason=SL ClosePrice=3677.26 NetPL=-7.79
+2026.12.17 17:18:16,GROUP_CLOSED,152,Result=LOSS NetPL=-23.37 ConsecLosses=1
+2026.12.17 18:15:00,GROUP_OPENED,153,BUY Trades=3 LotEach=0.01 Entry=3675.07 SL=3669.68 TP1=3691.24 Buffer=0.26 PlannedRisk=16.38
+2026.12.17 19:17:36,TRADE_CLOSED,153,TradeID=109 Reason=TP ClosePrice=3691.24 NetPL=16.10
+2026.12.17 19:17:36,TRADE_CLOSED,153,TradeID=110 Reason=TP ClosePrice=3691.24 NetPL=16.10
+2026.12.17 19:17:36,TRADE_CLOSED,153,TradeID=111 Reason=TP ClosePrice=3691.24 NetPL=16.10
+2026.12.17 19:17:36,GROUP_CLOSED,153,Result=WIN NetPL=48.30 ConsecLosses=0

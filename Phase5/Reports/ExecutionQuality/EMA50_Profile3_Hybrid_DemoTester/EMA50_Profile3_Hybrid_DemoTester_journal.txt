@@ -1,0 +1,44 @@
+﻿
+CS	0	18:31:46.558	Tester	final balance 3000.00 USD
+CS	0	18:32:55.690	Tester	expert file added: Experts\Phase5\Tests\TestPhase5Execution.ex5. 78992 bytes loaded
+CS	0	18:32:55.857	Tester	XAUUSD,M5: testing of Experts\Phase5\Tests\TestPhase5Execution.ex5 from 2026.12.21 00:00 to 
+2026.12.22 00:00 started
+CS	0	18:32:55.918	TestPhase5Execution (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Execution][PASS] E1: Execution 
+summary tracks favorable/adverse slippage and median/avg latency (AvgAbs=3.50 AvgLat=10.57)
+CS	0	18:32:55.918	TestPhase5Execution (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Execution][PASS] E2: SManagedTrade 
+R5/R8 telemetry fields zero-initialized
+CS	0	18:32:55.959	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market buy 0.01 XAUUSD sl: 
+3646.32 tp: 3679.45 [done at 3664.45]
+CS	0	18:32:55.959	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market buy 0.01 XAUUSD sl: 
+3646.32 tp: 3679.45 [done at 3664.45]
+CS	0	18:32:55.959	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market buy 0.01 XAUUSD sl: 
+3646.32 tp: 3679.45 [done at 3664.45]
+CS	0	18:32:55.959	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution][PASS] E3: Live Strategy 
+Tester Demo Hedge 3-trade group opens with telemetry
+CS	0	18:32:55.960	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market sell 0.01 position 
+#4 XAUUSD [done at 3656.32]
+CS	0	18:32:55.960	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market sell 0.01 position 
+#3 XAUUSD [done at 3656.32]
+CS	0	18:32:55.960	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   CTrade::OrderSend: market sell 0.01 position 
+#2 XAUUSD [done at 3656.32]
+CS	0	18:32:55.960	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution][PASS] E4: 
+BrokerExecutionEngine CloseGroup closes all 3 positions cleanly
+CS	0	18:32:55.960	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution] SUMMARY: PASS=4 FAIL=0
+CS	0	18:32:55.961	Tester	final balance 2975.61 USD
+CS	0	18:32:55.965	Tester	test Experts\Phase5\Tests\TestPhase5Execution.ex5 on XAUUSD,M5 thread finished
+CS	0	18:33:07.925	Tester	  === Phase 5 Execution Mode & Broker Safety ====
+CS	0	18:33:07.925	Tester	  ExecutionMode=1
+CS	0	18:33:07.925	Tester	  AllowRealAccountExecution=false
+CS	0	18:33:08.687	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Opportunities Total/Acc/Rej: 101/3/98
+CS	0	18:33:08.687	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Total Net P/L (Trades):      43.59
+CS	0	18:33:08.687	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Total Net P/L (Groups):      43.59
+CS	0	18:33:08.687	Tester	final balance 3043.59 USD
+CS	0	18:33:21.181	Tester	  === Phase 5 Execution Mode & Broker Safety ====
+CS	0	18:33:21.181	Tester	  ExecutionMode=1
+CS	0	18:33:21.181	Tester	  AllowRealAccountExecution=false
+CS	0	18:33:21.916	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Opportunities Total/Acc/Rej: 101/3/98
+CS	0	18:33:21.916	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Total Net P/L (Trades):      43.59
+CS	0	18:33:21.916	XAUUSD_EMA50_Phase5EA (XAUUSD,M5)	2026.12.21 22:59:59   Total Net P/L (Groups):      43.59
+CS	0	18:33:21.916	Tester	final balance 3043.59 USD
+
+

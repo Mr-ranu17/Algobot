@@ -1,0 +1,17 @@
+ExecutionMode=0
+AllowRealAccountExecution=false
+MagicNumber=430000
+StrategyPreset=1
+ExperimentID=VWAP9-P1-PAPER
+EnableTrading=true
+LotSize=0.01
+PositionsPerSignal=3
+MaxOpenGroups=1
+AllowSimultaneousOpposite=false
+EnableSharedCrossEARiskCap=true
+MaxSharedAccountOpenRiskMoney=150.0
+EnableMaxDailyLoss=true
+MaxDailyLossMoney=100.0
+MaximumConsecutiveLosses=5
+ResetConsecutiveLossStop=false
+CommissionPerLotRoundTrip=7.0

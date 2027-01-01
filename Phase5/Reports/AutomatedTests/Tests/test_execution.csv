@@ -1,0 +1,5 @@
+Suite,TestID,Status,Description,Details
+Execution,E1,PASS,Execution summary tracks favorable/adverse slippage and median/avg latency,AvgAbs=3.50 AvgLat=10.57
+Execution,E2,PASS,SManagedTrade R5/R8 telemetry fields zero-initialized,
+Execution,E3,PASS,Live Strategy Tester Demo Hedge 3-trade group opens with telemetry,
+Execution,E4,PASS,BrokerExecutionEngine CloseGroup closes all 3 positions cleanly,

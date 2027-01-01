@@ -1,0 +1,5 @@
+Suite,TestID,Status,Description,Details
+CrossEA,C1,PASS,Managed Phase 5 EA MagicNumbers reside in [410000..439999]; manual/unrelated Magic excluded,
+CrossEA,C2,PASS,Per-strategy portfolio open risk cap blocks $60+$45 > $100,Projected strategy open risk ($105.21) exceeds portfolio cap ($100.00)
+CrossEA,C3,PASS,Daily loss halt ($105 >= $100 limit) blocks new VWAP entries cleanly,Daily loss limit reached ($-105.00)
+CrossEA,C4,PASS,Separate Magic namespaces distinct across EMA50 (410000), Held Scalping (420000), VWAP9EMA (430000),

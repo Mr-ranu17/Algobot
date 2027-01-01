@@ -1,0 +1,21 @@
+﻿
+CS	0	18:23:37.401	TestPhase5Reporting (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Reporting][PASS] RPT1: CSVLogger 
+routes all Phase 5 logs under XAUUSD_Phase5 namespace (XAUUSD_Phase5\TEST_REPORTING\XAUUSD_PERIOD_M5_M419901)
+CS	0	18:23:37.401	TestPhase5Reporting (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Reporting][PASS] RPT2: 
+LogExecutionQuality writes row without error
+CS	0	18:23:37.401	TestPhase5Reporting (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Reporting][PASS] RPT3: Quantile 
+stats (Median=5.5, P90=9.1, P95=9.55, Max=10.0) reconcile accurately (Med=5.50 P95=9.55)
+CS	0	18:23:37.401	TestPhase5Reporting (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Reporting][PASS] RPT4: Group Net 
+P/L reconciles identically with Trade Net P/L sum (diff=0.00) (Diff=0.000000)
+CS	0	18:23:37.403	TestPhase5Reporting (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Reporting] SUMMARY: PASS=4 FAIL=0
+CS	0	18:31:20.626	TestPhase5Reporting (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Reporting][PASS] RPT1: CSVLogger 
+routes all Phase 5 logs under XAUUSD_Phase5 namespace (XAUUSD_Phase5\TEST_REPORTING\XAUUSD_PERIOD_M5_M419901)
+CS	0	18:31:20.626	TestPhase5Reporting (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Reporting][PASS] RPT2: 
+LogExecutionQuality writes row without error
+CS	0	18:31:20.626	TestPhase5Reporting (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Reporting][PASS] RPT3: Quantile 
+stats (Median=5.5, P90=9.1, P95=9.55, Max=10.0) reconcile accurately (Med=5.50 P95=9.55)
+CS	0	18:31:20.626	TestPhase5Reporting (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Reporting][PASS] RPT4: Group Net 
+P/L reconciles identically with Trade Net P/L sum (diff=0.00) (Diff=0.000000)
+CS	0	18:31:20.627	TestPhase5Reporting (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Reporting] SUMMARY: PASS=4 FAIL=0
+
+

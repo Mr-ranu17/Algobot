@@ -1,0 +1,32 @@
+; Phase 5 Verified Demo Configuration — VWAP + 9 EMA Companion (Magic 430000)
+; Preset 1: London 10:00 VWAP + Overlap 15:00-19:00 EET + ATR >= $5 + 1:2 RR + 35 pt spread guard
+; Strict Phase 5 Safety: Demo Hedge Account ONLY, Real accounts hard-blocked.
+ExecutionMode=1
+AllowRealAccountExecution=false
+RequireDemoAccountOnly=true
+MagicNumber=430000
+BrokerDeviationPoints=30
+MaxOrderRetryAttempts=2
+MinFreeMarginReserveMoney=50.0
+MinFreeMarginReservePct=10.0
+StrategyPreset=1
+ExperimentID=VWAP9-P5-DEMO-OVL
+EnableTrading=true
+MaxAllowedSpreadPoints=35.0
+MaxOpenGroups=1
+AllowSimultaneousOpposite=false
+EnableMaxGroupRisk=false
+MaxGroupRiskMoney=50.0
+EnablePortfolioOpenRiskCap=true
+MaxPortfolioOpenRiskMoney=100.0
+EnableSharedCrossEARiskCap=true
+MaxSharedAccountOpenRiskMoney=200.0
+EnableMaxDailyLoss=true
+MaxDailyLossMoney=100.0
+EnableMaxAccountDrawdown=false
+MaxAccountDrawdownMoney=300.0
+MaximumConsecutiveLosses=3
+ResetConsecutiveLossStop=false
+CommissionPerLotRoundTrip=7.0
+SlippagePointsPerSide=0.0
+SimulateOvernightSwap=true

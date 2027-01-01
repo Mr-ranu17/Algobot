@@ -1,0 +1,33 @@
+; Phase 5 Verified Demo Configuration — EMA50 Primary (Magic 410000)
+; TradingProfile=2: Best #1 Individual (Preset 1 A35-B15, Exclude London 10:00-14:59 EET) + 50 pt spread guard
+; Strict Phase 5 Safety: Demo Hedge Account ONLY, Real accounts hard-blocked.
+ExecutionMode=1
+AllowRealAccountExecution=false
+RequireDemoAccountOnly=true
+MagicNumber=410000
+BrokerDeviationPoints=30
+MaxOrderRetryAttempts=2
+MinFreeMarginReserveMoney=50.0
+MinFreeMarginReservePct=10.0
+TradingProfile=2
+ExperimentPreset=1
+ExperimentID=EMA50-P5-DEMO-EXLON
+EnablePaperTrading=true
+EnableTrading=true
+LotSizePerTrade=0.01
+TradesPerOpportunity=3
+MaxSimultaneousGroups=3
+EnableMaxSpreadFilter=true
+MaxAllowedSpreadPoints=50.0
+EnablePortfolioOpenRiskCap=true
+MaxPortfolioOpenRiskMoney=100.0
+EnableSharedCrossEARiskCap=true
+MaxSharedAccountOpenRiskMoney=200.0
+EnableMaxDailyLoss=true
+MaxDailyLossMoney=150.0
+EnableMaxAccountDrawdown=false
+MaxAccountDrawdownMoney=500.0
+MaximumConsecutiveLosingGroups=3
+ResetConsecutiveLossStop=false
+CommissionPerLotRoundTrip=7.0
+SimulateOvernightSwap=true

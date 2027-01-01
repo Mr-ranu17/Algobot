@@ -1,0 +1,5 @@
+Suite,TestID,Status,Description,Details
+Reporting,RPT1,PASS,CSVLogger routes all Phase 5 logs under XAUUSD_Phase5 namespace,XAUUSD_Phase5\TEST_REPORTING\XAUUSD_PERIOD_M5_M419901
+Reporting,RPT2,PASS,LogExecutionQuality writes row without error,
+Reporting,RPT3,PASS,Quantile stats (Median=5.5, P90=9.1, P95=9.55, Max=10.0) reconcile accurately,Med=5.50 P95=9.55
+Reporting,RPT4,PASS,Group Net P/L reconciles identically with Trade Net P/L sum (diff=0.00),Diff=0.000000

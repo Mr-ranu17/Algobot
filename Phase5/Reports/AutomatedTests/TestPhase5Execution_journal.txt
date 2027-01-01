@@ -1,0 +1,23 @@
+﻿
+CS	0	18:23:03.919	TestPhase5Execution (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Execution][PASS] E1: Execution 
+summary tracks favorable/adverse slippage and median/avg latency (AvgAbs=3.50 AvgLat=10.57)
+CS	0	18:23:03.919	TestPhase5Execution (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Execution][PASS] E2: SManagedTrade 
+R5/R8 telemetry fields zero-initialized
+CS	0	18:23:03.961	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution][FAIL] E3: Live Strategy 
+Tester Demo Hedge 3-trade group opens with telemetry ([StopValidation] Trade #1: BUY SL (3659.45) must be strictly 
+below Bid (3656.32))
+CS	0	18:23:03.962	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution][FAIL] E4: 
+BrokerExecutionEngine CloseGroup closes all 3 positions cleanly
+CS	0	18:23:03.962	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution] SUMMARY: PASS=2 FAIL=2
+CS	0	18:29:10.047	TestPhase5Execution (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Execution][PASS] E1: Execution 
+summary tracks favorable/adverse slippage and median/avg latency (AvgAbs=3.50 AvgLat=10.57)
+CS	0	18:29:10.047	TestPhase5Execution (XAUUSD,M5)	2026.12.21 00:00:00   [TestPhase5Execution][PASS] E2: SManagedTrade 
+R5/R8 telemetry fields zero-initialized
+CS	0	18:29:10.094	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution][FAIL] E3: Live Strategy 
+Tester Demo Hedge 3-trade group opens with telemetry ([StopValidation] Trade #1: BUY SL (3659.45) must be strictly 
+below Bid (3656.32))
+CS	0	18:29:10.094	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution][FAIL] E4: 
+BrokerExecutionEngine CloseGroup closes all 3 positions cleanly
+CS	0	18:29:10.094	TestPhase5Execution (XAUUSD,M5)	2026.12.21 01:00:01   [TestPhase5Execution] SUMMARY: PASS=2 FAIL=2
+
+

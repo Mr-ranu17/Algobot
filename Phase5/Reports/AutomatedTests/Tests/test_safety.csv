@@ -1,0 +1,10 @@
+Suite,TestID,Status,Description,Details
+Safety,S1,PASS,Paper mode permitted on any account/permission state,
+Safety,S2,PASS,Netting account rejected in Broker mode,Account margin mode is RETAIL_NETTING; Phase 5 broker execution requires Hedge account (RETAIL_HEDGING)
+Safety,S3,PASS,Exchange account rejected in Broker mode,Account margin mode is EXCHANGE; Phase 5 broker execution requires Hedge account (RETAIL_HEDGING)
+Safety,S4,PASS,Real account blocked when AllowRealAccountExecution=false,REAL account execution blocked: AllowRealAccountExecution=false
+Safety,S5,PASS,Real account blocked by Phase 5 RequireDemoAccountOnly=true lock,Phase 5 Demo-Only lock active: Account trade mode (REAL) rejected
+Safety,S6,PASS,Contest account blocked by RequireDemoAccountOnly=true,Phase 5 Demo-Only lock active: Account trade mode (CONTEST) rejected
+Safety,S7,PASS,Valid Demo Hedge account approved cleanly,
+Safety,S8,PASS,Volume below SYMBOL_VOLUME_MIN rejected rather than upscaled,Lot size outside symbol volume bounds [0.0100, 100.0000]
+Safety,S9,PASS,Invalid BUY SL above entry rejected without silent widening,BUY SL (3648.56) must be strictly below Bid (3647.33)

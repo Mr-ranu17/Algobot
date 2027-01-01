@@ -1,0 +1,7 @@
+﻿"Source","FilledOrders","RejectedOrders","SpreadLE25","SpreadGT25","AvgAbsSlipPts","MedianAbsSlip","P90AbsSlip","P95AbsSlip","MaxAbsSlip","FavorableFills","AdverseFills","AvgLatencyMs"
+"XAUUSD_PERIOD_M5_M430000","5","0","5","0","0","0","0","0","0","0","0","0.115"
+"XAUUSD_PERIOD_M5_M410000","9","0","9","0","0","0","0","0","0","0","0","0.213"
+"XAUUSD_PERIOD_M5_M410000","9","0","9","0","0","0","0","0","0","0","0","0.212"
+"XAUUSD_PERIOD_M5_M430000","5","0","5","0","0","0","0","0","0","0","0","0.115"
+"XAUUSD_PERIOD_M5_M419900","5","0","2","3","1.4","0","3.8","4.4","5","1","1","4.525"
+"XAUUSD_PERIOD_M5_M419901","1","0","1","0","3","3","3","3","3","0","1","9.7"
